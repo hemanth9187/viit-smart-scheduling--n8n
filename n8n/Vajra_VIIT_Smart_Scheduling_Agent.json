@@ -1,0 +1,1093 @@
+{
+  "name": "Vajra x VIIT - Smart Scheduling & Resource Allocation (No-Code)",
+  "nodes": [
+    {
+      "id": "c34993c4-f728-4e92-acaa-f5e5d435de50",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -420
+      ],
+      "parameters": {
+        "content": "## ⚙️ SETUP (5 minutes)\n1. Open **Config** → paste your **Google Sheet ID** (or full URL), set ACCESS_KEY, HOD_EMAIL, NOTICE_TO.\n2. Every **blue HTTP node** → Credential: *Google Sheets OAuth2 API* (Sign in with Google).\n3. **Gemini (Explain)** & **Gemini (Notice)** → Credential: *Google Gemini (PaLM) API* (key from aistudio.google.com).\n4. **Gmail** nodes → Credential: *Gmail OAuth2*.\n5. Save → toggle **Active/Publish** → copy the **Production URL** from the Webhook node into the UI ⚙️ Settings.\n\nKeep TEST_MODE = true until the HoD approves a pilot — all emails then go only to HOD_EMAIL.",
+        "width": 560,
+        "height": 380,
+        "color": 4
+      }
+    },
+    {
+      "id": "d93470f3-0b7b-4a93-aca7-330e1073814c",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -420
+      ],
+      "parameters": {
+        "content": "### ▶ RUN a module\nReads all tabs in ONE call → the **Scheduling Engine** (deterministic solver, no AI) computes the result → writes the draft tab → **Gemini** only explains it → reply to the UI + Run_Log.",
+        "width": 760,
+        "height": 170,
+        "color": 5
+      }
+    },
+    {
+      "id": "fdb2ada2-4e3e-4f2f-aa2d-be6567071090",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        860
+      ],
+      "parameters": {
+        "content": "### 📄 GET DATA\nReturns any tab as JSON for the UI.",
+        "width": 420,
+        "height": 110,
+        "color": 6
+      }
+    },
+    {
+      "id": "7cb21ef0-6e85-4d65-a5df-acfad94ddd1e",
+      "name": "Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        1130
+      ],
+      "parameters": {
+        "content": "### ✅ APPROVE & PUBLISH\nLogs the approval → Gemini drafts the notice → emails it. For the duty roster, each faculty member also gets their own duties by email.",
+        "width": 760,
+        "height": 130,
+        "color": 3
+      }
+    },
+    {
+      "id": "3c3d66d4-66d6-4868-969d-13aaab91eb00",
+      "name": "Note 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        1600
+      ],
+      "parameters": {
+        "content": "### 🔌 PING / ❌ DENY\nConnection test from the UI, and the reply for a wrong key or a bad request.",
+        "width": 420,
+        "height": 110,
+        "color": 7
+      }
+    },
+    {
+      "id": "d9d24c4d-3a14-44e3-a662-c830ddd2c45f",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -380,
+        200
+      ],
+      "webhookId": "2c80d7de-87e8-4366-a64e-6d3c89c15ef9",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vajra-scheduler",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      }
+    },
+    {
+      "id": "641678cb-d594-4475-93b0-38906ccb704d",
+      "name": "Weekly Workload Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -380,
+        420
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "55a5786f-cc33-40c3-a46d-4b69ce092311",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -140,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c91009c6-aae2-42e9-b3ed-43e3059c8f12",
+              "name": "SHEET_ID",
+              "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+              "type": "string"
+            },
+            {
+              "id": "482ce244-a2d3-4ab8-87ab-fad680082ab5",
+              "name": "ACCESS_KEY",
+              "value": "viit-2026-change-me",
+              "type": "string"
+            },
+            {
+              "id": "35fda07d-2381-4618-b03a-5a59f02555b5",
+              "name": "HOD_EMAIL",
+              "value": "hod@example.edu",
+              "type": "string"
+            },
+            {
+              "id": "6b072bdf-0e89-47af-9ae1-f9b1f022a2b2",
+              "name": "NOTICE_TO",
+              "value": "faculty@example.edu",
+              "type": "string"
+            },
+            {
+              "id": "869dd090-a939-430a-8993-2838030b7ca0",
+              "name": "TEST_MODE",
+              "value": "true",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "79678b4b-26aa-444c-ae99-5826029c5d55",
+      "name": "Validate Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Checks the access key and decides which lane to run\nconst item = $input.first().json;\nconst isSchedule = !item.body && !item.headers;           // started by the weekly schedule\nconst body = isSchedule ? { action: 'run', module: 'workload' } : (item.body || {});\nconst MODULES = [\"calendar\",\"timetable\",\"duty\",\"seating\",\"workload\"];\nconst READABLE = [\"Settings\",\"Calendar_Inputs\",\"Faculty\",\"Workload_Norms\",\"Classes\",\"Subjects\",\"Rooms\",\"Exam_Schedule\",\"Students\",\"Leave\",\"Calendar_Draft\",\"Timetable_Draft\",\"Duty_Roster\",\"Seating_Plan\",\"Workload_Report\",\"Run_Log\",\"Approvals\"];\nconst raw = String(item.SHEET_ID || '').trim();\nconst m = raw.match(/\\/d\\/([a-zA-Z0-9_-]+)/);\nconst sheetId = m ? m[1] : raw;\nconst out = {\n  isSchedule, sheetId,\n  action: String(body.action || ''),\n  module: String(body.module || '').toLowerCase(),\n  sheet: String(body.sheet || ''),\n  options: (body.options && typeof body.options === 'object') ? body.options : {},\n  approver: String(body.approver || '').slice(0, 120),\n  comments: String(body.comments || '').slice(0, 1000)\n};\nconst deny = (msg) => [{ json: { ...out, ok: false, routeIndex: 4, error: msg } }];\nif (!sheetId || sheetId.includes('PASTE')) return deny('Setup incomplete: open the \"Config\" node in n8n and paste your Google Sheet ID.');\nif (!isSchedule && String(body.key || '') !== String(item.ACCESS_KEY || '')) return deny('Wrong access key. The key in the UI Settings must match ACCESS_KEY in the n8n Config node.');\nif (out.action === 'run') return MODULES.includes(out.module) ? [{ json: { ...out, ok: true, routeIndex: 0 } }] : deny('Unknown module \"' + out.module + '\".');\nif (out.action === 'getData') return READABLE.includes(out.sheet) ? [{ json: { ...out, ok: true, routeIndex: 1 } }] : deny('Tab not allowed: \"' + out.sheet + '\".');\nif (out.action === 'approve') {\n  if (!MODULES.includes(out.module)) return deny('Unknown module \"' + out.module + '\".');\n  if (!out.approver) return deny('Please enter the approver name.');\n  return [{ json: { ...out, ok: true, routeIndex: 2 } }];\n}\nif (out.action === 'ping') return [{ json: { ...out, ok: true, routeIndex: 3 } }];\nreturn deny('Unknown action \"' + out.action + '\". Use run, getData, approve or ping.');"
+      }
+    },
+    {
+      "id": "db1723ff-287e-413e-a191-b5bf91f8af22",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        300,
+        300
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 5,
+        "output": "={{ $json.routeIndex }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a62fde43-671d-4e0a-84b6-8dbf047ab7da",
+      "name": "Read All Sheets",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        -100
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Validate Request').first().json.sheetId }}/values:batchGet?ranges=Settings&ranges=Calendar_Inputs&ranges=Faculty&ranges=Workload_Norms&ranges=Classes&ranges=Subjects&ranges=Rooms&ranges=Exam_Schedule&ranges=Students&ranges=Leave&ranges=Timetable_Draft&ranges=Duty_Roster&valueRenderOption=FORMATTED_VALUE",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      }
+    },
+    {
+      "id": "96126f8b-0fa4-460e-b34b-a1cc6d4fbb20",
+      "name": "Scheduling Engine",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "/*\n * Vajra.ai x VIIT - Smart Scheduling & Resource Allocation\n * Deterministic scheduling engine (the \"solver\").\n *\n * RULE: AI never does the maths. Every timetable, roster, seat plan and\n * workload figure is calculated here with plain, testable rules.\n * Gemini (in n8n) only explains the result and drafts notices.\n *\n * The SAME file runs in two places:\n *   1. Inside the n8n Code node \"Scheduling Engine\" (n8n Cloud)\n *   2. In the browser UI (demo mode, using sample data)\n */\nvar VajraEngine = (function () {\n  'use strict';\n\n  var VERSION = '1.0.0';\n\n  var MODULE_LABELS = {\n    calendar: 'Academic Calendar',\n    timetable: 'Class Timetable',\n    duty: 'Exam Duty & Invigilation Roster',\n    seating: 'Exam Seating Plan',\n    workload: 'Faculty Workload Report'\n  };\n\n  var OUTPUT = {\n    calendar: { sheet: 'Calendar_Draft', headers: ['Date', 'Day', 'Week', 'Day Type', 'Events', 'Instruction Day No', 'Clash', 'Status'] },\n    timetable: { sheet: 'Timetable_Draft', headers: ['Class ID', 'Day', 'Period', 'Time', 'Subject Code', 'Subject Name', 'Type', 'Faculty ID', 'Faculty Name', 'Room', 'Status'] },\n    duty: { sheet: 'Duty_Roster', headers: ['Date', 'Session', 'Time', 'Room', 'Role', 'Faculty ID', 'Faculty Name', 'Department', 'Email', 'Status'] },\n    seating: { sheet: 'Seating_Plan', headers: ['Date', 'Session', 'Room', 'Seat No', 'Row', 'Column', 'Roll No', 'Branch', 'Year', 'Subject Code', 'Status'] },\n    workload: { sheet: 'Workload_Report', headers: ['Faculty ID', 'Faculty Name', 'Department', 'Designation', 'Timetable Periods', 'External Periods', 'Total Periods', 'Norm Min', 'Norm Max', 'Max Periods In A Day', 'Exam Duties', 'Duty Limit', 'Status', 'Suggestion'] }\n  };\n\n  var LOG_SHEETS = {\n    Run_Log: ['Timestamp', 'Module', 'Result', 'Summary', 'AI Explanation'],\n    Approvals: ['Timestamp', 'Module', 'Decision', 'Approved By', 'Comments', 'Notice Sent To']\n  };\n\n  var INPUT_SHEETS = ['Settings', 'Calendar_Inputs', 'Faculty', 'Workload_Norms', 'Classes', 'Subjects', 'Rooms', 'Exam_Schedule', 'Students', 'Leave'];\n\n  var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n\n  /* ------------------------------------------------------------------ */\n  /* Small helpers                                                       */\n  /* ------------------------------------------------------------------ */\n  function str(x) { return x == null ? '' : String(x).trim(); }\n  function nk(s) { return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]/g, ''); }\n  function int(x, def) {\n    if (x === null || x === undefined || x === '') return def;\n    var n = parseInt(String(x).replace(/,/g, ''), 10);\n    return isNaN(n) ? def : n;\n  }\n  function yes(x) { return /^(y|yes|true|1|on)$/i.test(str(x)); }\n  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }\n  function splitList(x) { return str(x).split(/[,;\\n|]+/).map(str).filter(Boolean); }\n  function issue(level, message) { return { level: level, message: message }; }\n  function userError(msg) { var e = new Error(msg); e.userMessage = msg; return e; }\n  function uniq(a) { var s = {}, out = []; a.forEach(function (x) { if (!s[x]) { s[x] = 1; out.push(x); } }); return out; }\n\n  /* Read a column from a row, tolerant to spacing/case differences in headers */\n  /* (No hidden properties on rows: n8n Cloud's secure sandbox blocks Object.defineProperty) */\n  function v(row) {\n    if (!row || typeof row !== 'object') return '';\n    var m = {};\n    Object.keys(row).forEach(function (k) { m[nk(k)] = row[k]; });\n    for (var i = 1; i < arguments.length; i++) {\n      var val = m[nk(arguments[i])];\n      if (val !== undefined && val !== null && str(val) !== '') return str(val);\n    }\n    return '';\n  }\n\n  /* Seeded random numbers so every run is reproducible */\n  function rng(seed) {\n    var a = seed >>> 0;\n    return function () {\n      a |= 0; a = a + 0x6D2B79F5 | 0;\n      var t = Math.imul(a ^ a >>> 15, 1 | a);\n      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;\n      return ((t ^ t >>> 14) >>> 0) / 4294967296;\n    };\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* Dates (all handled as UTC midnight to avoid timezone shifts)        */\n  /* ------------------------------------------------------------------ */\n  function mk(y, m, d) {\n    if (!(y > 1900 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;\n    var dt = new Date(Date.UTC(y, m - 1, d));\n    return dt.getUTCMonth() === m - 1 ? dt : null;\n  }\n  function parseDate(x) {\n    if (x === null || x === undefined || x === '') return null;\n    if (x instanceof Date && !isNaN(x)) return mk(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate());\n    if (typeof x === 'number' && x > 20000 && x < 80000) {\n      var s0 = new Date(Date.UTC(1899, 11, 30) + Math.round(x) * 864e5);\n      return mk(s0.getUTCFullYear(), s0.getUTCMonth() + 1, s0.getUTCDate());\n    }\n    var s = String(x).trim(), m;\n    if ((m = s.match(/^(\\d{4})[-\\/.](\\d{1,2})[-\\/.](\\d{1,2})/))) return mk(+m[1], +m[2], +m[3]);\n    if ((m = s.match(/^(\\d{1,2})[-\\/.](\\d{1,2})[-\\/.](\\d{4})/))) return mk(+m[3], +m[2], +m[1]); // DD/MM/YYYY (India)\n    if ((m = s.match(/^(\\d{1,2})[-\\s]([A-Za-z]{3})[A-Za-z]*[-\\s,]+(\\d{4})/))) {\n      var mi = MON.map(nk).indexOf(nk(m[2]));\n      if (mi >= 0) return mk(+m[3], mi + 1, +m[1]);\n    }\n    if ((m = s.match(/^[A-Za-z]{3},?\\s+(\\d{1,2})\\s+([A-Za-z]{3})[A-Za-z]*\\s+(\\d{4})/))) {\n      var mj = MON.map(nk).indexOf(nk(m[2]));\n      if (mj >= 0) return mk(+m[3], mj + 1, +m[1]);\n    }\n    if (/^\\d{5}(\\.\\d+)?$/.test(s)) return parseDate(Number(s));\n    var d = new Date(s);\n    if (!isNaN(d)) return mk(d.getFullYear(), d.getMonth() + 1, d.getDate());\n    return null;\n  }\n  function ymd(d) { return d.toISOString().slice(0, 10); }\n  function addDays(d, n) { return new Date(d.getTime() + n * 864e5); }\n  function dow(d) { return d.getUTCDay(); }\n  function fmt(d) { return DAY[dow(d)] + ' ' + String(d.getUTCDate()).padStart(2, '0') + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }\n  function parseDays(x) {\n    var list = splitList(x || 'Mon,Tue,Wed,Thu,Fri,Sat').map(function (s) {\n      var k = nk(s).slice(0, 3);\n      for (var i = 0; i < 7; i++) if (nk(DAY[i]) === k) return DAY[i];\n      return null;\n    }).filter(Boolean);\n    return list.length ? uniq(list) : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n  }\n  function normSession(x) {\n    var s = nk(x);\n    if (/^(fn|forenoon|morning|am|s1|session1|1)$/.test(s)) return 'FN';\n    if (/^(an|afternoon|evening|pm|s2|session2|2)$/.test(s)) return 'AN';\n    return str(x).toUpperCase() || 'FN';\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* Data preparation                                                    */\n  /* ------------------------------------------------------------------ */\n  /* Converts a Google Sheets \"values\" 2-D array (first row = headers) to row objects */\n  function valuesToRows(values) {\n    if (!values || !values.length) return [];\n    var headers = values[0].map(str);\n    var rows = [];\n    for (var i = 1; i < values.length; i++) {\n      var r = values[i] || [], o = {}, any = false;\n      headers.forEach(function (h, j) {\n        if (!h) return;\n        var val = r[j] === undefined || r[j] === null ? '' : r[j];\n        if (str(val) !== '') any = true;\n        o[h] = typeof val === 'string' ? val.trim() : val;\n      });\n      if (any) rows.push(o);\n    }\n    return rows;\n  }\n\n  function cleanRows(rows) {\n    if (!Array.isArray(rows)) return [];\n    return rows.filter(function (r) {\n      if (!r || typeof r !== 'object') return false;\n      return Object.keys(r).some(function (k) { return k !== 'row_number' && str(r[k]) !== ''; });\n    });\n  }\n\n  function prepare(raw) {\n    raw = raw || {};\n    var D = {};\n    INPUT_SHEETS.concat(['Timetable_Draft', 'Duty_Roster']).forEach(function (name) {\n      var key = Object.keys(raw).filter(function (k) { return nk(k) === nk(name); })[0];\n      D[name] = cleanRows(key ? raw[key] : []);\n    });\n    var S = {};\n    D.Settings.forEach(function (r) {\n      var k = v(r, 'Key', 'Setting', 'Name');\n      if (k) S[k.toUpperCase().replace(/\\s+/g, '_')] = v(r, 'Value');\n    });\n    D.settings = S;\n    return D;\n  }\n\n  function facultyMap(D) {\n    var F = {};\n    D.Faculty.forEach(function (r) {\n      var id = v(r, 'Faculty ID', 'ID', 'Emp ID');\n      if (!id) return;\n      var un = {};\n      splitList(v(r, 'Unavailable Slots', 'Unavailable')).forEach(function (t) {\n        var m = t.match(/^([A-Za-z]{3})[A-Za-z]*\\s*(?:[-:]\\s*P?(\\d+))?$/i);\n        if (!m) return;\n        var d = parseDays(m[1])[0];\n        if (m[2]) un[d + '-' + parseInt(m[2], 10)] = true; else un[d] = true;\n      });\n      F[id] = {\n        id: id,\n        name: v(r, 'Name', 'Faculty Name') || id,\n        dept: v(r, 'Department', 'Dept'),\n        desig: v(r, 'Designation'),\n        email: v(r, 'Email'),\n        phone: v(r, 'Phone'),\n        unavail: un,\n        external: int(v(r, 'External Periods', 'Other Periods'), 0),\n        maxDuties: int(v(r, 'Max Duties'), null),\n        exempt: yes(v(r, 'Duty Exempt'))\n      };\n    });\n    return F;\n  }\n\n  function normsMap(D) {\n    var N = {};\n    D.Workload_Norms.forEach(function (r) {\n      var d = nk(v(r, 'Designation'));\n      if (!d) return;\n      N[d] = {\n        min: int(v(r, 'Min Periods Per Week', 'Min Teaching Periods', 'Min'), 0),\n        max: int(v(r, 'Max Periods Per Week', 'Max Teaching Periods', 'Max'), 99),\n        duties: int(v(r, 'Max Exam Duties', 'Max Duties'), 4)\n      };\n    });\n    return N;\n  }\n  function normFor(N, desig) {\n    return N[nk(desig)] || { min: 0, max: 99, duties: 4, missing: true };\n  }\n  function dutyLimit(f, N) {\n    if (f.maxDuties !== null && f.maxDuties !== undefined) return f.maxDuties;\n    return normFor(N, f.desig).duties;\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* MODULE 1: Academic Calendar Planner                                 */\n  /* ------------------------------------------------------------------ */\n  function catOf(c) {\n    c = nk(c);\n    if (/holiday|vacation|festival|leave/.test(c)) return 'holiday';\n    if (/exam|test|assessment|evaluation/.test(c)) return 'exam';\n    if (/last|end|closing/.test(c)) return 'last';\n    if (/start|commence|begin|opening/.test(c)) return 'start';\n    return 'event';\n  }\n\n  function runCalendar(D) {\n    var S = D.settings, issues = [];\n    var semStart = parseDate(S.SEMESTER_START), semEnd = parseDate(S.SEMESTER_END);\n    if (!semStart || !semEnd) throw userError('SEMESTER_START and SEMESTER_END must be valid dates in the Settings tab (for example 2026-12-14).');\n    if (semEnd < semStart) throw userError('SEMESTER_END is before SEMESTER_START in the Settings tab.');\n    var working = parseDays(S.WORKING_DAYS);\n    var minDays = int(S.MIN_INSTRUCTION_DAYS, 90);\n\n    var items = [];\n    D.Calendar_Inputs.forEach(function (r, i) {\n      var title = v(r, 'Title', 'Event', 'Name');\n      var s = parseDate(v(r, 'Start Date', 'Date', 'From')), e = parseDate(v(r, 'End Date', 'To')) || s;\n      if (!s) { issues.push(issue('warning', 'Calendar_Inputs row ' + (i + 2) + ' (\"' + (title || '?') + '\") has no valid Start Date, so it was skipped.')); return; }\n      if (e < s) { var t = s; s = e; e = t; }\n      var cat = catOf(v(r, 'Category', 'Type'));\n      var fx = v(r, 'Fixed');\n      items.push({ title: title || v(r, 'Category'), category: v(r, 'Category') || cat, cat: cat, start: s, end: e, fixed: fx ? yes(fx) : cat !== 'event', notes: v(r, 'Notes') });\n    });\n\n    var instrStart = semStart, lastInstr = semEnd;\n    items.forEach(function (it) { if (it.cat === 'start') instrStart = it.start; if (it.cat === 'last') lastInstr = it.start; });\n\n    var byDate = {};\n    items.forEach(function (it) {\n      if (it.end < semStart || it.start > semEnd) {\n        issues.push(issue('warning', '\"' + it.title + '\" (' + ymd(it.start) + ') is outside the semester dates in Settings, so it is not on the calendar.'));\n      }\n      if (it.cat === 'start' || it.cat === 'last') return;\n      for (var d = it.start; d <= it.end; d = addDays(d, 1)) {\n        var k = ymd(d);\n        (byDate[k] = byDate[k] || []).push(it);\n      }\n    });\n\n    var weekBase = addDays(semStart, -((dow(semStart) + 6) % 7)); // Monday of week 1\n    var rows = [], info = {}, instrNo = 0, clashMap = {}, clashOrder = [];\n    var cnt = { Instruction: 0, Holiday: 0, Exam: 0, Event: 0, Weekend: 0, 'No Instruction': 0 };\n    var dowInstr = {};\n    function names(a) { return uniq(a.map(function (x) { return x.title; })).join(' / '); }\n    function addClash(msg, d) {\n      if (!clashMap[msg]) { clashMap[msg] = []; clashOrder.push(msg); }\n      clashMap[msg].push(d);\n    }\n\n    for (var d = semStart; d <= semEnd; d = addDays(d, 1)) {\n      var key = ymd(d), its = byDate[key] || [], dn = DAY[dow(d)], isW = working.indexOf(dn) >= 0;\n      var hol = its.filter(function (x) { return x.cat === 'holiday'; });\n      // A multi-day exam window simply skips non-working days (e.g. Sundays inside the range)\n      var ex = its.filter(function (x) { return x.cat === 'exam' && (isW || ymd(x.start) === ymd(x.end)); });\n      var ev = its.filter(function (x) { return x.cat === 'event'; });\n      var type;\n      if (hol.length) type = 'Holiday';\n      else if (ex.length) type = 'Exam';\n      else if (!isW) type = 'Weekend';\n      else if (ev.length) type = 'Event';\n      else if (d < instrStart || d > lastInstr) type = 'No Instruction';\n      else type = 'Instruction';\n\n      var clashes = [];\n      if (ex.length && hol.length) clashes.push('Exam \"' + names(ex) + '\" falls on holiday \"' + names(hol) + '\"');\n      if (ex.length && !isW) clashes.push('Exam \"' + names(ex) + '\" is on a non-working day (' + dn + ')');\n      if (uniq(ex.map(function (x) { return x.title; })).length > 1) clashes.push('Two different exams on the same day: ' + names(ex));\n      ev.forEach(function (e) {\n        if (ex.length) clashes.push((e.fixed ? 'Fixed' : 'Flexible') + ' event \"' + e.title + '\" overlaps exam \"' + names(ex) + '\"');\n        else if (hol.length) clashes.push('Event \"' + e.title + '\" is on holiday \"' + names(hol) + '\"');\n      });\n      clashes.forEach(function (c) { addClash(c, d); });\n\n      cnt[type]++;\n      if (type === 'Instruction') { instrNo++; dowInstr[dn] = (dowInstr[dn] || 0) + 1; }\n      info[key] = { type: type, hasEvents: its.length > 0, isW: isW };\n      rows.push({\n        'Date': key,\n        'Day': dn,\n        'Week': Math.floor((d - weekBase) / (7 * 864e5)) + 1,\n        'Day Type': type,\n        'Events': its.map(function (x) { return x.title; }).join(' | '),\n        'Instruction Day No': type === 'Instruction' ? instrNo : '',\n        'Clash': clashes.join('; '),\n        'Status': 'Draft'\n      });\n    }\n\n    clashOrder.forEach(function (msg) {\n      var ds = clashMap[msg];\n      var when = ds.length === 1 ? fmt(ds[0]) : fmt(ds[0]) + ' to ' + fmt(ds[ds.length - 1]);\n      issues.push(issue('error', 'CLASH: ' + msg + ' on ' + when + '.'));\n    });\n\n    // Suggest new dates for flexible events that clash\n    var suggestions = [];\n    items.filter(function (it) { return it.cat === 'event' && !it.fixed; }).forEach(function (it) {\n      var clashing = false;\n      for (var d = it.start; d <= it.end; d = addDays(d, 1)) {\n        var inf = info[ymd(d)], its = byDate[ymd(d)] || [];\n        if (its.some(function (x) { return x !== it && (x.cat === 'exam' || x.cat === 'holiday'); })) clashing = true;\n        if (!inf) continue;\n      }\n      if (!clashing) return;\n      var len = 0;\n      for (var d2 = it.start; d2 <= it.end; d2 = addDays(d2, 1)) if (working.indexOf(DAY[dow(d2)]) >= 0) len++;\n      len = Math.max(1, len);\n      function windowFrom(start, dir) {\n        for (var step = 1; step <= 60; step++) {\n          var s = addDays(start, dir * step);\n          if (s < semStart || s > semEnd) return null;\n          var got = [], cur = s, guard = 0;\n          while (got.length < len && guard < 14) {\n            guard++;\n            var inf = info[ymd(cur)];\n            if (!inf) break;\n            if (inf.isW) { if (inf.type !== 'Instruction' || inf.hasEvents) break; got.push(cur); }\n            cur = addDays(cur, 1);\n          }\n          if (got.length === len) return got;\n        }\n        return null;\n      }\n      var after = windowFrom(it.end, 1), before = windowFrom(it.start, -1);\n      var pick = after || before;\n      if (after && before) pick = (after[0] - it.end) <= (it.start - before[0]) ? after : before;\n      var msg = pick\n        ? 'Suggestion: move flexible event \"' + it.title + '\" to ' + fmt(pick[0]) + (pick.length > 1 ? ' - ' + fmt(pick[pick.length - 1]) : '') + ' (nearest free instruction day' + (pick.length > 1 ? 's' : '') + ').'\n        : 'Suggestion: \"' + it.title + '\" clashes and no free instruction days were found nearby. Please choose a new date manually.';\n      suggestions.push(msg);\n      issues.push(issue('info', msg));\n    });\n\n    if (instrNo < minDays) issues.push(issue('warning', 'Only ' + instrNo + ' instruction days are planned, below the minimum of ' + minDays + ' set in Settings (MIN_INSTRUCTION_DAYS). Consider fewer event days or working Saturdays.'));\n    var dowVals = working.filter(function (x) { return dowInstr[x]; }).map(function (x) { return x + ': ' + dowInstr[x]; });\n    var dv = working.map(function (x) { return dowInstr[x] || 0; });\n    if (dv.length && Math.max.apply(null, dv) - Math.min.apply(null, dv) >= 3) {\n      issues.push(issue('info', 'Instruction days are uneven across weekdays (' + dowVals.join(', ') + '). Subjects taught mostly on the low-count days will lose more classes.'));\n    }\n\n    var clashCount = clashOrder.length;\n    var stats = {\n      semesterStart: ymd(semStart), semesterEnd: ymd(semEnd), totalDays: rows.length,\n      instructionDays: instrNo, minimumRequired: minDays, holidays: cnt.Holiday, examDays: cnt.Exam,\n      eventDays: cnt.Event, weekends: cnt.Weekend, clashes: clashCount, instructionDaysByWeekday: dowInstr\n    };\n    return {\n      rows: rows, issues: issues, stats: stats,\n      cards: [\n        { label: 'Instruction days', value: instrNo, note: 'minimum ' + minDays, tone: instrNo >= minDays ? 'ok' : 'warn' },\n        { label: 'Holidays (working days)', value: cnt.Holiday, tone: 'neutral' },\n        { label: 'Exam days', value: cnt.Exam, tone: 'neutral' },\n        { label: 'Clashes', value: clashCount, tone: clashCount ? 'bad' : 'ok' }\n      ],\n      extra: { suggestions: suggestions, instructionStart: ymd(instrStart), lastInstructionDay: ymd(lastInstr) },\n      summary: 'Semester calendar drafted for ' + fmt(semStart) + ' to ' + fmt(semEnd) + ': ' + instrNo + ' instruction days (minimum ' + minDays + '), ' +\n        cnt.Holiday + ' holidays, ' + cnt.Exam + ' exam days and ' + cnt.Event + ' event days. ' +\n        (clashCount ? clashCount + ' clash' + (clashCount > 1 ? 'es' : '') + ' flagged for review.' : 'No clashes found.')\n    };\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* MODULE 2: Automatic Timetable Generator                             */\n  /* ------------------------------------------------------------------ */\n  function runTimetable(D, opts) {\n    var S = D.settings, issues = [];\n    var days = parseDays(S.WORKING_DAYS);\n    var P = clamp(int(S.PERIODS_PER_DAY, 7), 1, 12);\n    var times = splitList(S.PERIOD_TIMES);\n    var lunch = int(S.LUNCH_AFTER_PERIOD, 4);\n    var maxFacDay = int(S.MAX_FACULTY_PERIODS_PER_DAY, 5);\n    var maxSame = int(S.MAX_SAME_SUBJECT_PER_DAY, 1);\n    var attemptsMax = clamp(int(opts.attempts || S.TIMETABLE_ATTEMPTS, 60), 1, 2000);\n    var seed = int(opts.seed, 1) || 1;\n    var timeLimit = clamp(int(opts.timeLimitMs, 20000), 1000, 50000);\n\n    var F = facultyMap(D);\n    var classes = {};\n    D.Classes.forEach(function (r) {\n      var id = v(r, 'Class ID', 'Class');\n      if (id) classes[id] = { id: id, strength: int(v(r, 'Strength'), 0), home: v(r, 'Home Room', 'Room'), dept: v(r, 'Department') };\n    });\n    var rooms = D.Rooms.map(function (r) {\n      return { id: v(r, 'Room ID', 'Room'), type: v(r, 'Type'), cap: int(v(r, 'Capacity'), 0) };\n    }).filter(function (r) { return r.id; });\n    var roomIds = {}; rooms.forEach(function (r) { roomIds[r.id] = r; });\n\n    var sessions = [], facLoad = {}, unknownFac = {};\n    D.Subjects.forEach(function (r, i) {\n      var cls = v(r, 'Class ID', 'Class');\n      var code = v(r, 'Subject Code', 'Code');\n      if (!cls || !code) return;\n      if (!classes[cls]) { issues.push(issue('error', 'Subjects row ' + (i + 2) + ': class \"' + cls + '\" is not in the Classes tab, so ' + code + ' was skipped.')); return; }\n      var fac = splitList(v(r, 'Faculty ID', 'Faculty')).map(str);\n      fac.forEach(function (f) { if (!F[f]) unknownFac[f] = true; });\n      var type = /lab|practical|workshop/i.test(v(r, 'Type')) ? 'Lab' : 'Theory';\n      var ppw = int(v(r, 'Periods Per Week', 'Periods/Week', 'Hours Per Week'), 0);\n      if (ppw <= 0) { issues.push(issue('warning', 'Subjects row ' + (i + 2) + ' (' + cls + ' ' + code + ') has 0 periods per week, so it was skipped.')); return; }\n      var block = type === 'Lab' ? clamp(int(v(r, 'Block Size'), Math.min(3, ppw)), 1, P) : 1;\n      var roomType = v(r, 'Room Type') || (type === 'Lab' ? 'Lab' : 'Classroom');\n      var pref = v(r, 'Preferred Room');\n      var full = Math.floor(ppw / block), rem = ppw % block;\n      var mkS = function (size) {\n        sessions.push({ idx: sessions.length, cls: cls, code: code, name: v(r, 'Subject Name', 'Subject') || code, type: type, size: size, fac: fac, roomType: roomType, pref: pref });\n      };\n      for (var k = 0; k < full; k++) mkS(block);\n      if (rem) mkS(rem);\n      fac.forEach(function (f) { facLoad[f] = (facLoad[f] || 0) + ppw; });\n    });\n    Object.keys(unknownFac).forEach(function (f) { issues.push(issue('warning', 'Faculty ID \"' + f + '\" is used in Subjects but missing from the Faculty tab. It is scheduled, but has no name or availability rules.')); });\n    if (!sessions.length) throw userError('No subjects to schedule. Fill the Subjects tab (Class ID, Subject Code, Type, Periods Per Week, Faculty ID).');\n\n    // Capacity pre-checks\n    var clsLoad = {};\n    sessions.forEach(function (s) { clsLoad[s.cls] = (clsLoad[s.cls] || 0) + s.size; });\n    Object.keys(clsLoad).forEach(function (c) {\n      if (clsLoad[c] > days.length * P) issues.push(issue('error', 'Class ' + c + ' needs ' + clsLoad[c] + ' periods per week but only ' + (days.length * P) + ' slots exist. Reduce periods in the Subjects tab.'));\n    });\n    Object.keys(facLoad).forEach(function (f) {\n      var fc = F[f], free = 0;\n      days.forEach(function (d) {\n        var dayFree = 0;\n        for (var p = 1; p <= P; p++) if (!(fc && (fc.unavail[d] || fc.unavail[d + '-' + p]))) dayFree++;\n        free += Math.min(dayFree, maxFacDay);\n      });\n      if (facLoad[f] > free) issues.push(issue('error', (fc ? fc.name : f) + ' (' + f + ') is allotted ' + facLoad[f] + ' periods but can teach at most ' + free + ' per week under the unavailability and daily-limit rules.'));\n    });\n\n    function sameHalf(a, b) { return (a <= lunch) === (b <= lunch); }\n    function facOk(f, d, p) { var fc = F[f]; return !(fc && (fc.unavail[d] || fc.unavail[d + '-' + p])); }\n\n    function attempt(rand) {\n      var cBusy = {}, fBusy = {}, rBusy = {}, fDay = {}, sDay = {}, labDay = {}, cDay = {};\n      var placed = [], unplaced = [];\n      var order = sessions.slice().map(function (s) { return { s: s, r: rand() }; });\n      order.sort(function (a, b) {\n        return (b.s.size - a.s.size) || (b.s.fac.length - a.s.fac.length) ||\n          ((facLoad[b.s.fac[0]] || 0) - (facLoad[a.s.fac[0]] || 0)) || (a.r - b.r);\n      });\n      order.forEach(function (o) {\n        var s = o.s, best = null, cls = classes[s.cls];\n        days.forEach(function (d) {\n          for (var p = 1; p + s.size - 1 <= P; p++) {\n            var q = p + s.size - 1, ok = true, j, k;\n            if (!sameHalf(p, q)) continue;\n            for (j = p; j <= q && ok; j++) if (cBusy[s.cls + '|' + d + '|' + j]) ok = false;\n            if (!ok) continue;\n            for (k = 0; k < s.fac.length && ok; k++) {\n              var f = s.fac[k];\n              if ((fDay[f + '|' + d] || 0) + s.size > maxFacDay) { ok = false; break; }\n              for (j = p; j <= q; j++) if (fBusy[f + '|' + d + '|' + j] || !facOk(f, d, j)) { ok = false; break; }\n            }\n            if (!ok) continue;\n            if (s.type === 'Theory' && (sDay[s.cls + '|' + s.code + '|' + d] || 0) >= maxSame) continue;\n            // room\n            var cands;\n            if (s.pref) cands = [s.pref];\n            else if (/class/i.test(s.roomType)) cands = cls.home ? [cls.home] : rooms.filter(function (r) { return /class/i.test(r.type) && r.cap >= cls.strength; }).map(function (r) { return r.id; });\n            else {\n              var typed = rooms.filter(function (r) { return nk(r.type).indexOf(nk(s.roomType)) >= 0 || nk(s.roomType).indexOf(nk(r.type)) >= 0; });\n              typed.sort(function (a, b) { return ((b.cap >= cls.strength) - (a.cap >= cls.strength)) || (a.cap - b.cap); });\n              cands = typed.map(function (r) { return r.id; });\n            }\n            var room = null;\n            if (!cands.length) room = 'TBA';\n            for (k = 0; k < cands.length && !room; k++) {\n              var free = true;\n              for (j = p; j <= q; j++) if (rBusy[cands[k] + '|' + d + '|' + j]) { free = false; break; }\n              if (free) room = cands[k];\n            }\n            if (!room) continue;\n            var score = rand() * 0.6 + (cDay[s.cls + '|' + d] || 0) * 0.9 + p * 0.08;\n            if (s.type === 'Lab' && labDay[s.cls + '|' + d]) score += 4;\n            if (s.type === 'Theory' && sDay[s.cls + '|' + s.code + '|' + d]) score += 3;\n            s.fac.forEach(function (f) { score += (fDay[f + '|' + d] || 0) * 0.5; });\n            if (!best || score < best.score) best = { d: d, p: p, q: q, room: room, score: score };\n          }\n        });\n        if (!best) { unplaced.push(s); return; }\n        for (var j = best.p; j <= best.q; j++) {\n          cBusy[s.cls + '|' + best.d + '|' + j] = s;\n          s.fac.forEach(function (f) { fBusy[f + '|' + best.d + '|' + j] = s; });\n          if (best.room !== 'TBA') rBusy[best.room + '|' + best.d + '|' + j] = s;\n        }\n        s.fac.forEach(function (f) { fDay[f + '|' + best.d] = (fDay[f + '|' + best.d] || 0) + s.size; });\n        sDay[s.cls + '|' + s.code + '|' + best.d] = (sDay[s.cls + '|' + s.code + '|' + best.d] || 0) + 1;\n        cDay[s.cls + '|' + best.d] = (cDay[s.cls + '|' + best.d] || 0) + s.size;\n        if (s.type === 'Lab') labDay[s.cls + '|' + best.d] = 1;\n        placed.push({ s: s, d: best.d, p: best.p, q: best.q, room: best.room });\n      });\n      // soft quality: gaps inside a class day + long faculty runs\n      var soft = 0;\n      Object.keys(classes).forEach(function (c) {\n        days.forEach(function (d) {\n          var first = 0, last = 0, busy = 0;\n          for (var p = 1; p <= P; p++) if (cBusy[c + '|' + d + '|' + p]) { if (!first) first = p; last = p; busy++; }\n          if (busy) soft += (last - first + 1 - busy) * 2;\n        });\n      });\n      Object.keys(facLoad).forEach(function (f) {\n        days.forEach(function (d) {\n          var run = 0;\n          for (var p = 1; p <= P; p++) { if (fBusy[f + '|' + d + '|' + p]) { run++; if (run > 3) soft += 1; } else run = 0; }\n        });\n      });\n      return { placed: placed, unplaced: unplaced, soft: soft, cBusy: cBusy, fBusy: fBusy, rBusy: rBusy, fDay: fDay };\n    }\n\n    var t0 = Date.now(), best = null, tries = 0;\n    for (var a = 0; a < attemptsMax; a++) {\n      tries++;\n      var res = attempt(rng(seed * 7919 + a));\n      if (!best || res.unplaced.length < best.unplaced.length || (res.unplaced.length === best.unplaced.length && res.soft < best.soft)) best = res;\n      if (Date.now() - t0 > timeLimit) break;\n    }\n\n    // Explain anything that could not be placed\n    best.unplaced.forEach(function (s) {\n      var clsFree = 0, facFree = 0;\n      days.forEach(function (d) {\n        for (var p = 1; p + s.size - 1 <= P; p++) {\n          var q = p + s.size - 1, cf = true, ff = true;\n          if (!sameHalf(p, q)) continue;\n          for (var j = p; j <= q; j++) {\n            if (best.cBusy[s.cls + '|' + d + '|' + j]) cf = false;\n            s.fac.forEach(function (f) { if (best.fBusy[f + '|' + d + '|' + j] || !facOk(f, d, j)) ff = false; });\n          }\n          if (cf) clsFree++;\n          if (cf && ff) facFree++;\n        }\n      });\n      var who = s.fac.map(function (f) { return F[f] ? F[f].name + ' (' + f + ')' : f; }).join(' & ');\n      var why = !clsFree ? 'class ' + s.cls + ' has no free ' + s.size + '-period block left'\n        : !facFree ? who + ' is busy or unavailable whenever ' + s.cls + ' is free'\n          : 'the room, daily-limit (' + maxFacDay + '/day) or one-per-day subject rule blocks every remaining slot';\n      issues.push(issue('error', 'Could not place ' + s.code + ' ' + s.name + ' (' + s.type + ', ' + s.size + ' period' + (s.size > 1 ? 's' : '') + ') for ' + s.cls + ': ' + why + '.'));\n    });\n\n    // Independent check of hard rules on the final result\n    var seen = {}, violations = 0;\n    best.placed.forEach(function (x) {\n      for (var j = x.p; j <= x.q; j++) {\n        var keys = ['C|' + x.s.cls + '|' + x.d + '|' + j];\n        x.s.fac.forEach(function (f) { keys.push('F|' + f + '|' + x.d + '|' + j); if (!facOk(f, x.d, j)) violations++; });\n        if (x.room !== 'TBA') keys.push('R|' + x.room + '|' + x.d + '|' + j);\n        keys.forEach(function (k) { if (seen[k]) violations++; seen[k] = 1; });\n      }\n    });\n\n    // Output rows: every class x day x period\n    var rows = [];\n    var clsIds = Object.keys(classes).filter(function (c) { return clsLoad[c]; }).sort();\n    clsIds.forEach(function (c) {\n      days.forEach(function (d) {\n        for (var p = 1; p <= P; p++) {\n          var s = best.cBusy[c + '|' + d + '|' + p];\n          var pl = s ? best.placed.filter(function (x) { return x.s === s && x.d === d && p >= x.p && p <= x.q; })[0] : null;\n          rows.push({\n            'Class ID': c, 'Day': d, 'Period': p, 'Time': times[p - 1] || '',\n            'Subject Code': s ? s.code : '', 'Subject Name': s ? s.name : 'Free',\n            'Type': s ? s.type : 'Free',\n            'Faculty ID': s ? s.fac.join(', ') : '',\n            'Faculty Name': s ? s.fac.map(function (f) { return F[f] ? F[f].name : f; }).join(' & ') : '',\n            'Room': pl ? pl.room : '',\n            'Status': 'Draft'\n          });\n        }\n      });\n    });\n\n    var totalP = sessions.reduce(function (a, s) { return a + s.size; }, 0);\n    var placedP = best.placed.reduce(function (a, x) { return a + x.s.size; }, 0);\n    if (!best.unplaced.length) issues.push(issue('info', 'All ' + sessions.length + ' sessions placed. Independent hard-rule check: ' + violations + ' clashes (class, faculty, room and unavailability).'));\n    var heavy = [];\n    Object.keys(best.fDay).forEach(function (k) { if (best.fDay[k] >= maxFacDay) heavy.push(k.split('|')[0]); });\n    var facNames = {}; Object.keys(F).forEach(function (f) { facNames[f] = F[f].name; });\n    return {\n      rows: rows, issues: issues,\n      stats: {\n        classes: clsIds.length, sessions: sessions.length, periodsRequired: totalP, periodsPlaced: placedP,\n        unplacedSessions: best.unplaced.length, hardRuleViolations: violations, variationsTried: tries,\n        seed: seed, softPenalty: best.soft, facultyAtDailyLimit: uniq(heavy).length\n      },\n      cards: [\n        { label: 'Classes', value: clsIds.length, tone: 'neutral' },\n        { label: 'Periods placed', value: placedP + ' / ' + totalP, tone: placedP === totalP ? 'ok' : 'bad' },\n        { label: 'Hard-rule clashes', value: violations, tone: violations ? 'bad' : 'ok' },\n        { label: 'Variations tried', value: tries, note: 'seed ' + seed, tone: 'neutral' }\n      ],\n      extra: { days: days, periods: P, times: times, lunchAfter: lunch, classes: clsIds, faculty: facNames },\n      summary: 'Timetable generated for ' + clsIds.length + ' classes: ' + placedP + ' of ' + totalP + ' periods placed' +\n        (best.unplaced.length ? ' (' + best.unplaced.length + ' sessions could not be placed)' : '') +\n        ', ' + violations + ' hard-rule clashes. Best of ' + tries + ' variations (seed ' + seed + ').'\n    };\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* Exams: shared by Seating Plan and Duty Roster                       */\n  /* ------------------------------------------------------------------ */\n  function examSessions(D, issues) {\n    var students = D.Students.map(function (r) {\n      return { roll: v(r, 'Roll No', 'Roll Number', 'Hall Ticket No'), branch: v(r, 'Branch'), year: v(r, 'Year'), section: v(r, 'Section') };\n    }).filter(function (s) { return s.roll; });\n    var map = {};\n    D.Exam_Schedule.forEach(function (r, i) {\n      var date = parseDate(v(r, 'Date'));\n      if (!date) { issues.push(issue('warning', 'Exam_Schedule row ' + (i + 2) + ' has no valid Date, so it was skipped.')); return; }\n      var ses = normSession(v(r, 'Session'));\n      var key = ymd(date) + '|' + ses;\n      var e = map[key] = map[key] || { date: date, key: ymd(date), session: ses, start: v(r, 'Start Time', 'Start'), end: v(r, 'End Time', 'End'), exam: v(r, 'Exam Name', 'Exam'), groups: {} };\n      var code = v(r, 'Subject Code', 'Code') || ('ROW' + (i + 2));\n      var branch = v(r, 'Branch'), year = v(r, 'Year');\n      var list = students.filter(function (s) { return nk(s.branch) === nk(branch) && nk(s.year) === nk(year); });\n      if (!list.length) issues.push(issue('warning', 'No students found in the Students tab for ' + branch + ' year ' + year + ' (' + code + ' on ' + ymd(date) + ' ' + ses + ').'));\n      var g = e.groups[code] = e.groups[code] || { code: code, subject: v(r, 'Subject Name', 'Subject'), students: [] };\n      list.forEach(function (s) { g.students.push(s); });\n    });\n    return Object.keys(map).sort(function (a, b) {\n      var x = map[a], y = map[b];\n      return (x.date - y.date) || (x.session === y.session ? 0 : x.session === 'FN' ? -1 : 1);\n    }).map(function (k) {\n      var e = map[k];\n      e.groups = Object.keys(e.groups).map(function (c) {\n        var g = e.groups[c], seen = {};\n        g.students = g.students.filter(function (s) { if (seen[s.roll]) return false; seen[s.roll] = 1; return true; });\n        g.students.sort(function (a, b) { return a.roll < b.roll ? -1 : a.roll > b.roll ? 1 : 0; });\n        return g;\n      });\n      e.total = e.groups.reduce(function (a, g) { return a + g.students.length; }, 0);\n      return e;\n    });\n  }\n\n  function examRooms(D) {\n    return D.Rooms.map(function (r) {\n      return {\n        id: v(r, 'Room ID', 'Room'), block: v(r, 'Block'),\n        rows: int(v(r, 'Exam Rows'), 0), cols: int(v(r, 'Exam Columns'), 0),\n        use: v(r, 'Use For Exams') ? yes(v(r, 'Use For Exams')) : true,\n        priority: int(v(r, 'Exam Priority'), 99)\n      };\n    }).filter(function (r) { return r.id && r.use && r.rows > 0 && r.cols > 0; })\n      .sort(function (a, b) { return (a.priority - b.priority) || (b.rows * b.cols - a.rows * a.cols) || (a.id < b.id ? -1 : 1); });\n  }\n\n  /* Seat students so that no two neighbours (left / front) write the same subject */\n  function seatSession(e, rooms) {\n    var groups = e.groups.map(function (g) { return { code: g.code, subject: g.subject, list: g.students, i: 0 }; });\n    var left = e.total, seats = [], used = [];\n    for (var ri = 0; ri < rooms.length && left > 0; ri++) {\n      var room = rooms[ri], grid = [], count = 0, ranges = {};\n      for (var r = 0; r < room.rows; r++) {\n        grid.push([]);\n        for (var c = 0; c < room.cols; c++) {\n          var L = c > 0 ? grid[r][c - 1] : null, Fr = r > 0 ? grid[r - 1][c] : null, pick = null;\n          groups.forEach(function (g) {\n            if (g.i >= g.list.length || g.code === L || g.code === Fr) return;\n            if (!pick || (g.list.length - g.i) > (pick.list.length - pick.i)) pick = g;\n          });\n          grid[r].push(pick ? pick.code : null);\n          if (!pick) continue;\n          var st = pick.list[pick.i++];\n          left--; count++;\n          seats.push({ room: room.id, seat: r * room.cols + c + 1, row: r + 1, col: c + 1, st: st, code: pick.code });\n          var rg = ranges[pick.code] = ranges[pick.code] || { code: pick.code, first: st.roll, last: st.roll, n: 0, branches: {} };\n          rg.last = st.roll; rg.n++; rg.branches[st.branch + '-' + st.year] = 1;\n        }\n      }\n      if (count) used.push({ room: room.id, capacity: room.rows * room.cols, seated: count, rows: room.rows, cols: room.cols, ranges: Object.keys(ranges).map(function (k) { var x = ranges[k]; x.branches = Object.keys(x.branches).join(', '); return x; }) });\n    }\n    return { seats: seats, used: used, unseated: left, mixed: groups.length > 1 };\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* MODULE 4: Seating Plan & Room Allocation                            */\n  /* ------------------------------------------------------------------ */\n  function runSeating(D) {\n    var issues = [];\n    var sessions = examSessions(D, issues);\n    if (!sessions.length) throw userError('No exams found. Fill the Exam_Schedule tab (Date, Session, Branch, Year, Subject Code).');\n    var rooms = examRooms(D);\n    if (!rooms.length) throw userError('No exam rooms found. In the Rooms tab set Use For Exams = Yes and fill Exam Rows and Exam Columns.');\n    var cap = rooms.reduce(function (a, r) { return a + r.rows * r.cols; }, 0);\n    var rows = [], roomSummary = [], totalSeated = 0, totalUnseated = 0, roomsUsed = 0;\n    sessions.forEach(function (e) {\n      var res = seatSession(e, rooms);\n      totalSeated += e.total - res.unseated; totalUnseated += res.unseated; roomsUsed += res.used.length;\n      if (res.unseated) issues.push(issue('error', fmt(e.date) + ' ' + e.session + ': ' + res.unseated + ' students could not be seated. Add exam rooms or rows/columns in the Rooms tab (total exam seats: ' + cap + ', and the no-same-subject-neighbour rule needs spare seats).'));\n      if (!res.mixed && e.total) issues.push(issue('info', fmt(e.date) + ' ' + e.session + ': only one subject is being written, so alternate seats are left empty to keep neighbours apart.'));\n      res.seats.forEach(function (x) {\n        rows.push({ 'Date': e.key, 'Session': e.session, 'Room': x.room, 'Seat No': x.seat, 'Row': x.row, 'Column': x.col, 'Roll No': x.st.roll, 'Branch': x.st.branch, 'Year': x.st.year, 'Subject Code': x.code, 'Status': 'Draft' });\n      });\n      res.used.forEach(function (u) {\n        roomSummary.push({ date: e.key, session: e.session, time: [e.start, e.end].filter(Boolean).join(' - '), room: u.room, capacity: u.capacity, seated: u.seated, rows: u.rows, cols: u.cols, ranges: u.ranges });\n      });\n    });\n    var subjects = {};\n    sessions.forEach(function (e) { e.groups.forEach(function (g) { subjects[g.code] = g.subject; }); });\n    if (!totalUnseated) issues.push(issue('info', 'Every student is seated with no same-subject neighbour on the left or in front.'));\n    return {\n      rows: rows, issues: issues,\n      stats: { examSessions: sessions.length, studentsSeated: totalSeated, studentsUnseated: totalUnseated, roomAllocations: roomsUsed, examRoomsAvailable: rooms.length, totalExamSeats: cap },\n      cards: [\n        { label: 'Exam sessions', value: sessions.length, tone: 'neutral' },\n        { label: 'Seats allotted', value: totalSeated, tone: 'ok' },\n        { label: 'Unseated', value: totalUnseated, tone: totalUnseated ? 'bad' : 'ok' },\n        { label: 'Room allocations', value: roomsUsed, tone: 'neutral' }\n      ],\n      extra: { roomSummary: roomSummary, subjects: subjects },\n      summary: 'Seating plan prepared for ' + sessions.length + ' exam sessions: ' + totalSeated + ' seats allotted across ' + roomsUsed + ' room allocations' +\n        (totalUnseated ? ', ' + totalUnseated + ' students still unseated.' : ', with no two same-subject students side by side or front to back.')\n    };\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* MODULE 3: Duty & Invigilation Roster                                */\n  /* ------------------------------------------------------------------ */\n  function runDuty(D, opts) {\n    var S = D.settings, issues = [];\n    var sessions = examSessions(D, issues);\n    if (!sessions.length) throw userError('No exams found. Fill the Exam_Schedule tab first.');\n    var rooms = examRooms(D);\n    if (!rooms.length) throw userError('No exam rooms found in the Rooms tab.');\n    var perRoom = clamp(int(S.INVIGILATORS_PER_ROOM, 1), 1, 5);\n    var reserve = clamp(int(S.RESERVE_INVIGILATORS_PER_SESSION, 1), 0, 10);\n    var avoidSameDay = S.AVOID_SAME_DAY_DOUBLE_DUTY ? yes(S.AVOID_SAME_DAY_DOUBLE_DUTY) : true;\n    var avoidOwn = S.AVOID_OWN_SUBJECT_DUTY ? yes(S.AVOID_OWN_SUBJECT_DUTY) : true;\n    var rand = rng(int(opts.seed, 1) || 1);\n\n    var F = facultyMap(D), N = normsMap(D);\n    var fac = Object.keys(F).map(function (k) { return F[k]; }).filter(function (f) { return !f.exempt; });\n    if (!fac.length) throw userError('No faculty available for duties. Fill the Faculty tab.');\n    var teaches = {};\n    D.Subjects.forEach(function (r) {\n      splitList(v(r, 'Faculty ID', 'Faculty')).forEach(function (f) { (teaches[f] = teaches[f] || {})[v(r, 'Subject Code', 'Code')] = 1; });\n    });\n    var leave = {};\n    D.Leave.forEach(function (r) {\n      var st = v(r, 'Status');\n      if (st && !/approved|sanctioned|yes/i.test(st)) return;\n      var f = v(r, 'Faculty ID'), a = parseDate(v(r, 'From Date', 'From', 'Date')), b = parseDate(v(r, 'To Date', 'To')) || a;\n      if (f && a) (leave[f] = leave[f] || []).push([a, b]);\n    });\n    function onLeave(f, d) { return (leave[f] || []).some(function (x) { return d >= x[0] && d <= x[1]; }); }\n\n    var count = {}, dayCount = {}, rows = [], shortfalls = 0, ownSubject = 0, sameDay = 0, needed = 0;\n    var tie = {}; fac.forEach(function (f) { tie[f.id] = rand(); });\n    var limitOf = {}; fac.forEach(function (f) { limitOf[f.id] = dutyLimit(f, N); });\n\n    sessions.forEach(function (e) {\n      var seat = seatSession(e, rooms);\n      var codes = e.groups.map(function (g) { return g.code; });\n      var taken = {};\n      var time = [e.start, e.end].filter(Boolean).join(' - ');\n      function pick(roomId) {\n        var best = null, bestScore = 0;\n        fac.forEach(function (f) {\n          if (taken[f.id] || onLeave(f.id, e.date) || (count[f.id] || 0) >= limitOf[f.id]) return;\n          var own = avoidOwn && codes.some(function (c) { return teaches[f.id] && teaches[f.id][c]; });\n          var dd = avoidSameDay && dayCount[f.id + '|' + e.key];\n          var score = (count[f.id] || 0) * 10 - limitOf[f.id] * 0.5 + (dd ? 25 : 0) + (own ? 40 : 0) + tie[f.id];\n          if (!best || score < bestScore) { best = f; bestScore = score; best._own = own; best._dd = dd; }\n        });\n        if (!best) {\n          shortfalls++;\n          issues.push(issue('error', 'No eligible invigilator for ' + roomId + ' on ' + fmt(e.date) + ' ' + e.session + ' (everyone is on leave, already on duty this session, or at their duty limit).'));\n          return null;\n        }\n        if (best._own) { ownSubject++; issues.push(issue('warning', best.name + ' invigilates ' + roomId + ' on ' + fmt(e.date) + ' ' + e.session + ' while their own subject is being written (no other faculty was free).')); }\n        if (best._dd) sameDay++;\n        taken[best.id] = 1;\n        count[best.id] = (count[best.id] || 0) + 1;\n        dayCount[best.id + '|' + e.key] = 1;\n        return best;\n      }\n      function push(roomId, role, f) {\n        rows.push({ 'Date': e.key, 'Session': e.session, 'Time': time, 'Room': roomId, 'Role': role, 'Faculty ID': f ? f.id : '', 'Faculty Name': f ? f.name : 'UNASSIGNED', 'Department': f ? f.dept : '', 'Email': f ? f.email : '', 'Status': f ? 'Draft' : 'Needs attention' });\n      }\n      seat.used.forEach(function (u) {\n        for (var k = 0; k < perRoom; k++) { needed++; push(u.room, 'Invigilator', pick(u.room)); }\n      });\n      for (var k = 0; k < reserve; k++) { needed++; push('Reserve', 'Reserve / Relief', pick('Reserve')); }\n    });\n\n    var onLeaveIds = Object.keys(leave);\n    var counts = fac.map(function (f) { return { id: f.id, name: f.name, dept: f.dept, count: count[f.id] || 0, limit: limitOf[f.id] }; })\n      .sort(function (a, b) { return b.count - a.count || (a.id < b.id ? -1 : 1); });\n    var active = counts.filter(function (c) { return c.count > 0; });\n    var maxC = counts.length ? counts[0].count : 0, minC = counts.length ? counts[counts.length - 1].count : 0;\n    if (sameDay) issues.push(issue('info', sameDay + ' duties put a faculty member on both sessions of the same day (only where nobody else was free).'));\n    if (!shortfalls) issues.push(issue('info', 'All ' + needed + ' duties assigned. Faculty on approved leave were skipped automatically (' + onLeaveIds.length + ' with leave records).'));\n    var capacityTotal = fac.reduce(function (a, f) { return a + limitOf[f.id]; }, 0);\n    if (capacityTotal < needed) issues.push(issue('warning', 'The duty limits allow only ' + capacityTotal + ' duties in total but ' + needed + ' are needed. Raise Max Exam Duties in Workload_Norms or add faculty.'));\n    return {\n      rows: rows, issues: issues,\n      stats: { examSessions: sessions.length, dutiesNeeded: needed, dutiesAssigned: needed - shortfalls, unassigned: shortfalls, facultyOnDuty: active.length, maxDutiesPerPerson: maxC, minDutiesPerPerson: minC, ownSubjectCases: ownSubject, sameDayDoubleDuty: sameDay, invigilatorsPerRoom: perRoom, reservePerSession: reserve },\n      cards: [\n        { label: 'Duties assigned', value: (needed - shortfalls) + ' / ' + needed, tone: shortfalls ? 'bad' : 'ok' },\n        { label: 'Faculty on duty', value: active.length, tone: 'neutral' },\n        { label: 'Spread (min-max)', value: minC + ' - ' + maxC, note: 'duties per person', tone: maxC - minC <= 2 ? 'ok' : 'warn' },\n        { label: 'Own-subject cases', value: ownSubject, tone: ownSubject ? 'warn' : 'ok' }\n      ],\n      extra: { facultyCounts: counts },\n      summary: 'Invigilation roster prepared for ' + sessions.length + ' exam sessions: ' + (needed - shortfalls) + ' of ' + needed + ' duties assigned to ' + active.length +\n        ' faculty (each person gets ' + minC + ' to ' + maxC + ' duties), respecting approved leave and duty limits.'\n    };\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* MODULE 5: Workload & Balance Checker                                */\n  /* ------------------------------------------------------------------ */\n  function runWorkload(D) {\n    var S = D.settings, issues = [];\n    var F = facultyMap(D), N = normsMap(D);\n    if (!Object.keys(F).length) throw userError('The Faculty tab is empty.');\n    var maxFacDay = int(S.MAX_FACULTY_PERIODS_PER_DAY, 5);\n\n    var alloc = {}, load = {};\n    D.Subjects.forEach(function (r) {\n      var ppw = int(v(r, 'Periods Per Week', 'Periods/Week'), 0);\n      splitList(v(r, 'Faculty ID', 'Faculty')).forEach(function (f) {\n        load[f] = (load[f] || 0) + ppw;\n        (alloc[f] = alloc[f] || []).push({ cls: v(r, 'Class ID'), code: v(r, 'Subject Code'), name: v(r, 'Subject Name'), ppw: ppw, type: v(r, 'Type') });\n      });\n    });\n    // From the saved timetable (if generated): heaviest day per faculty\n    var perDay = {};\n    D.Timetable_Draft.forEach(function (r) {\n      splitList(v(r, 'Faculty ID')).forEach(function (f) {\n        var k = f + '|' + v(r, 'Day');\n        perDay[k] = (perDay[k] || 0) + 1;\n      });\n    });\n    var maxDay = {};\n    Object.keys(perDay).forEach(function (k) { var f = k.split('|')[0]; maxDay[f] = Math.max(maxDay[f] || 0, perDay[k]); });\n    var hasTT = D.Timetable_Draft.length > 0;\n    if (!hasTT) issues.push(issue('info', 'No saved timetable found, so \"Max Periods In A Day\" is blank. Generate the timetable first for the daily check.'));\n    var duties = {};\n    D.Duty_Roster.forEach(function (r) { var f = v(r, 'Faculty ID'); if (f) duties[f] = (duties[f] || 0) + 1; });\n    if (!D.Duty_Roster.length) issues.push(issue('info', 'No saved duty roster found, so exam duties are counted as 0. Generate the roster first for the duty check.'));\n\n    var list = Object.keys(F).map(function (id) {\n      var f = F[id], n = normFor(N, f.desig);\n      if (n.missing && f.desig) issues.push(issue('warning', 'Designation \"' + f.desig + '\" (' + f.name + ') is not in Workload_Norms, so no limits were applied.'));\n      var tp = load[id] || 0, total = tp + f.external;\n      return { f: f, n: n, tp: tp, total: total, duties: duties[id] || 0, limit: dutyLimit(f, N), maxDay: maxDay[id] || 0 };\n    });\n\n    // Suggestions: move one allocation from overloaded to a same-department colleague with headroom\n    var virtual = {}; list.forEach(function (x) { virtual[x.f.id] = x.total; });\n    var sugg = {};\n    function add(id, s) { (sugg[id] = sugg[id] || []).push(s); }\n    list.filter(function (x) { return x.total > x.n.max; }).sort(function (a, b) { return (b.total - b.n.max) - (a.total - a.n.max); }).forEach(function (x) {\n      var excess = x.total - x.n.max;\n      var options = (alloc[x.f.id] || []).slice().sort(function (a, b) { return a.ppw - b.ppw; });\n      var chosen = options.filter(function (o) { return o.ppw >= excess; })[0] || options[options.length - 1];\n      if (!chosen) { add(x.f.id, 'Reduce external load by ' + excess + ' periods.'); return; }\n      var recv = list.filter(function (y) { return y !== x && nk(y.f.dept) === nk(x.f.dept) && virtual[y.f.id] + chosen.ppw <= y.n.max; })\n        .sort(function (a, b) { return (virtual[a.f.id] - a.n.min) - (virtual[b.f.id] - b.n.min); })[0];\n      if (recv) {\n        add(x.f.id, 'Move ' + chosen.code + ' ' + chosen.name + ' (' + chosen.cls + ', ' + chosen.ppw + ' p/w) to ' + recv.f.name + ' (' + recv.f.id + ', ' + virtual[recv.f.id] + ' -> ' + (virtual[recv.f.id] + chosen.ppw) + ').');\n        add(recv.f.id, 'Can take ' + chosen.code + ' (' + chosen.cls + ', ' + chosen.ppw + ' p/w) from ' + x.f.name + '.');\n        virtual[recv.f.id] += chosen.ppw; virtual[x.f.id] -= chosen.ppw;\n      } else add(x.f.id, 'Over by ' + excess + ' periods; no colleague in ' + x.f.dept + ' has room. Consider a guest faculty or reducing external load.');\n    });\n    list.filter(function (x) { return x.total < x.n.min && !sugg[x.f.id]; }).forEach(function (x) {\n      add(x.f.id, 'Add ' + (x.n.min - x.total) + '+ periods (tutorials, remedial classes or another section).');\n    });\n\n    var rows = [], over = 0, under = 0, ok = 0, dutyOver = 0, heavyDay = 0;\n    list.sort(function (a, b) { return (a.f.dept < b.f.dept ? -1 : a.f.dept > b.f.dept ? 1 : 0) || (a.f.id < b.f.id ? -1 : 1); }).forEach(function (x) {\n      var st = [];\n      if (x.total > x.n.max) { st.push('Overloaded'); over++; }\n      else if (x.total < x.n.min) { st.push('Underloaded'); under++; }\n      if (x.duties > x.limit) { st.push('Duty overload'); dutyOver++; }\n      if (hasTT && x.maxDay > maxFacDay) { st.push('Heavy day'); heavyDay++; }\n      if (!st.length) { st.push('Balanced'); ok++; }\n      rows.push({\n        'Faculty ID': x.f.id, 'Faculty Name': x.f.name, 'Department': x.f.dept, 'Designation': x.f.desig,\n        'Timetable Periods': x.tp, 'External Periods': x.f.external, 'Total Periods': x.total,\n        'Norm Min': x.n.missing ? '' : x.n.min, 'Norm Max': x.n.missing ? '' : x.n.max,\n        'Max Periods In A Day': hasTT ? x.maxDay : '', 'Exam Duties': x.duties, 'Duty Limit': x.limit,\n        'Status': st.join(' + '), 'Suggestion': (sugg[x.f.id] || []).join(' ')\n      });\n      if (x.total > x.n.max) issues.push(issue('warning', x.f.name + ' (' + x.f.id + ') has ' + x.total + ' periods/week, above the ' + x.f.desig + ' maximum of ' + x.n.max + '.'));\n      if (x.total < x.n.min) issues.push(issue('warning', x.f.name + ' (' + x.f.id + ') has ' + x.total + ' periods/week, below the ' + x.f.desig + ' minimum of ' + x.n.min + '.'));\n      if (x.duties > x.limit) issues.push(issue('warning', x.f.name + ' has ' + x.duties + ' exam duties (limit ' + x.limit + ').'));\n    });\n    var avg = list.length ? Math.round(list.reduce(function (a, x) { return a + x.total; }, 0) / list.length * 10) / 10 : 0;\n    return {\n      rows: rows, issues: issues,\n      stats: { faculty: list.length, balanced: ok, overloaded: over, underloaded: under, dutyOverload: dutyOver, heavyDays: heavyDay, averagePeriodsPerWeek: avg, timetableUsed: hasTT, dutyRosterUsed: D.Duty_Roster.length > 0 },\n      cards: [\n        { label: 'Balanced', value: ok, tone: 'ok' },\n        { label: 'Overloaded', value: over, tone: over ? 'bad' : 'ok' },\n        { label: 'Underloaded', value: under, tone: under ? 'warn' : 'ok' },\n        { label: 'Avg periods / week', value: avg, tone: 'neutral' }\n      ],\n      extra: {},\n      summary: 'Workload checked for ' + list.length + ' faculty: ' + ok + ' balanced, ' + over + ' overloaded, ' + under + ' underloaded' +\n        (dutyOver ? ', ' + dutyOver + ' over their exam-duty limit' : '') + '. Average teaching load is ' + avg + ' periods per week.'\n    };\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* Prompt for Gemini: explain only, never recalculate                  */\n  /* ------------------------------------------------------------------ */\n  function buildPrompt(module, res, S) {\n    var audience = { calendar: 'Dean Academics and HoDs', timetable: 'HoD and Dean Academics', duty: 'Exam Cell and HoDs', seating: 'Exam Cell', workload: 'HoD' }[module];\n    var issues = res.issues.slice(0, 40).map(function (i) { return '- [' + i.level.toUpperCase() + '] ' + i.message; }).join('\\n') || '- none';\n    var extra = '';\n    if (module === 'seating') extra = 'Room summary (first 20):\\n' + res.extra.roomSummary.slice(0, 20).map(function (r) {\n      return '- ' + r.date + ' ' + r.session + ' ' + r.room + ': ' + r.seated + '/' + r.capacity + ' seated; ' + r.ranges.map(function (g) { return g.code + ' ' + g.first + '-' + g.last + ' (' + g.n + ')'; }).join(', ');\n    }).join('\\n');\n    if (module === 'duty') extra = 'Duties per faculty: ' + res.extra.facultyCounts.map(function (c) { return c.name + ' ' + c.count + '/' + c.limit; }).join('; ');\n    if (module === 'workload') extra = 'Rows needing attention:\\n' + res.rows.filter(function (r) { return r.Status !== 'Balanced'; }).slice(0, 25).map(function (r) {\n      return '- ' + r['Faculty Name'] + ' (' + r.Designation + ', ' + r.Department + '): ' + r['Total Periods'] + ' p/w, norm ' + r['Norm Min'] + '-' + r['Norm Max'] + ', duties ' + r['Exam Duties'] + '/' + r['Duty Limit'] + ', status ' + r.Status + '. Solver suggestion: ' + (r.Suggestion || 'none');\n    }).join('\\n');\n    if (module === 'calendar') extra = 'Instruction days by weekday: ' + JSON.stringify(res.stats.instructionDaysByWeekday);\n    return [\n      'You are the AI assistant inside the Smart Scheduling & Resource Allocation agent of ' + (S.INSTITUTE_NAME || 'the institute') + ' (' + (S.ACADEMIC_YEAR || '') + ' ' + (S.SEMESTER || '') + ').',\n      'STRICT RULES:',\n      '- A deterministic solver has ALREADY produced the result below. Do NOT recalculate, change or invent any numbers, dates, names, rooms or allocations. Use only the facts given.',\n      '- If something is not in the data, say it is not available. Never guess.',\n      '- Write for the ' + audience + ' in plain, simple English. Use short headings and bullet points (Markdown).',\n      '',\n      'MODULE: ' + MODULE_LABELS[module],\n      'SOLVER SUMMARY: ' + res.summary,\n      'SOLVER STATISTICS (JSON): ' + JSON.stringify(res.stats),\n      'ISSUES FOUND BY THE SOLVER:',\n      issues,\n      extra,\n      '',\n      'Write these sections:',\n      '### Summary - 2 to 3 sentences on what was generated.',\n      '### Issues and why they happened - explain each error/warning simply (write \"No issues\" if there are none).',\n      '### Suggested actions - concrete steps, e.g. which Google Sheet tab/column to change before re-running.',\n      '### Draft notice - a short, formal notice (max 120 words) to send to staff AFTER the HoD/Dean approves.',\n      'Keep the whole answer under 350 words.'\n    ].join('\\n');\n  }\n\n  /* ------------------------------------------------------------------ */\n  /* Public entry point                                                  */\n  /* ------------------------------------------------------------------ */\n  function run(module, rawData, opts) {\n    opts = opts || {};\n    module = nk(module);\n    var started = Date.now();\n    if (!OUTPUT[module]) return { ok: false, module: module, error: 'Unknown module \"' + module + '\". Use one of: ' + Object.keys(OUTPUT).join(', ') };\n    try {\n      var D = prepare(rawData);\n      var res = { calendar: runCalendar, timetable: runTimetable, duty: runDuty, seating: runSeating, workload: runWorkload }[module](D, opts);\n      var headers = OUTPUT[module].headers;\n      var counts = { error: 0, warning: 0, info: 0 };\n      res.issues.forEach(function (i) { counts[i.level] = (counts[i.level] || 0) + 1; });\n      return {\n        ok: true,\n        module: module,\n        label: MODULE_LABELS[module],\n        targetSheet: OUTPUT[module].sheet,\n        headers: headers,\n        rows: res.rows,\n        writeValues: [headers].concat(res.rows.map(function (r) { return headers.map(function (h) { return r[h] === undefined || r[h] === null ? '' : r[h]; }); })),\n        stats: res.stats,\n        cards: res.cards,\n        issues: res.issues,\n        issueCounts: counts,\n        extra: res.extra,\n        summary: res.summary,\n        prompt: buildPrompt(module, res, D.settings),\n        engineVersion: VERSION,\n        solverMs: Date.now() - started,\n        generatedAt: new Date().toISOString()\n      };\n    } catch (e) {\n      return { ok: false, module: module, error: e.userMessage || ('Engine error: ' + (e && e.message ? e.message : String(e))) };\n    }\n  }\n\n  return {\n    VERSION: VERSION, MODULE_LABELS: MODULE_LABELS, OUTPUT: OUTPUT, LOG_SHEETS: LOG_SHEETS, INPUT_SHEETS: INPUT_SHEETS,\n    run: run, valuesToRows: valuesToRows, parseDate: parseDate, ymd: ymd, fmt: fmt\n  };\n})();\n\n\n// ===================== n8n wrapper =====================\nconst req = $('Validate Request').first().json;\nconst resp = $input.first().json;\nif (resp.error || !resp.valueRanges) {\n  const d = resp.error ? (resp.error.message || JSON.stringify(resp.error)) : JSON.stringify(resp);\n  return [{ json: { ok: false, module: req.module, error: 'Could not read the Google Sheet. Check SHEET_ID in the Config node, the Google Sheets credential on the HTTP nodes, and that every tab from the template exists. Details: ' + String(d).slice(0, 400) } }];\n}\nconst data = {};\nfor (const vr of resp.valueRanges) {\n  const name = String(vr.range || '').split('!')[0].replace(/^'|'$/g, '');\n  data[name] = VajraEngine.valuesToRows(vr.values || []);\n}\nconst result = VajraEngine.run(req.module, data, Object.assign({}, req.options, { isSchedule: req.isSchedule }));\nreturn [{ json: result }];"
+      }
+    },
+    {
+      "id": "39e32ecb-fd18-4712-b138-3282f3d85d2e",
+      "name": "Engine OK?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1000,
+        -100
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 2,
+        "output": "={{ $json.ok ? 0 : 1 }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "d86403e9-d8af-4979-9466-5158941af2f8",
+      "name": "Clear Output Tab",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1240,
+        -240
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Validate Request').first().json.sheetId }}/values/{{ $json.targetSheet }}:clear",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      }
+    },
+    {
+      "id": "729663eb-bfa8-44a7-a6a1-3f5c3600fe98",
+      "name": "Write Output Tab",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1460,
+        -240
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Validate Request').first().json.sheetId }}/values/{{ $('Scheduling Engine').first().json.targetSheet }}?valueInputOption=RAW",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: $('Scheduling Engine').first().json.writeValues }) }}"
+      }
+    },
+    {
+      "id": "3b485788-3bc0-465f-a476-3d1990258e8d",
+      "name": "AI Explain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        1240,
+        -20
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}"
+      }
+    },
+    {
+      "id": "eb90a753-bc84-443d-8817-c7f000f2fd58",
+      "name": "Gemini (Explain)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1260,
+        180
+      ],
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.3,
+          "maxOutputTokens": 2048
+        }
+      }
+    },
+    {
+      "id": "208ddbfa-f5c9-4c28-883f-cc72f59a4741",
+      "name": "Respond Engine Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1240,
+        380
+      ],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "6a266941-7b01-46bc-b2bf-f05e36271583",
+      "name": "Build Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1500,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "const e = $('Scheduling Engine').first().json;\nconst req = $('Validate Request').first().json;\nconst ai = $input.first().json || {};\nlet aiText = ai.text || (ai.response && ai.response.text) || '';\nif (!aiText) {\n  const err = ai.error ? (ai.error.message || JSON.stringify(ai.error)) : 'empty reply';\n  aiText = '⚠️ AI explanation unavailable (' + String(err).slice(0, 300) + '). Check the Gemini credential in n8n. The solver result itself is complete and valid.';\n}\nlet saved = true, saveError = null;\ntry {\n  const w = $('Write Output Tab').first().json;\n  if (w.error) { saved = false; saveError = w.error.message || JSON.stringify(w.error); }\n} catch (x) { saved = false; saveError = 'Write step did not run'; }\nconst now = new Date().toISOString();\nconst errors = (e.issues || []).filter(i => i.level === 'error').length;\nreturn [{ json: {\n  ok: true, module: e.module, label: e.label, targetSheet: e.targetSheet, saved, saveError,\n  generatedAt: now, stats: e.stats, cards: e.cards, issues: e.issues, issueCounts: e.issueCounts,\n  extra: e.extra, summary: e.summary, ai: aiText, headers: e.headers, rows: e.rows, solverMs: e.solverMs,\n  isSchedule: req.isSchedule,\n  logValues: [[now, e.label, errors ? 'Needs attention (' + errors + ' errors)' : 'OK', e.summary, aiText.slice(0, 40000)]]\n} }];"
+      }
+    },
+    {
+      "id": "90e9b183-5b87-4343-bd39-1d1d7c08b046",
+      "name": "Scheduled Run?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1720,
+        -60
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 2,
+        "output": "={{ $json.isSchedule ? 0 : 1 }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "31c53bfd-601e-4633-903b-a44f1be4a453",
+      "name": "Email HoD (Weekly)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1960,
+        -180
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "sendTo": "={{ $('Config').first().json.HOD_EMAIL }}",
+        "subject": "=Weekly faculty workload check - {{ $now.toFormat('dd LLL yyyy') }}",
+        "emailType": "text",
+        "message": "={{ $json.summary + '\\n\\n' + $json.ai + '\\n\\nFull report (Workload_Report tab): https://docs.google.com/spreadsheets/d/' + $('Validate Request').first().json.sheetId }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "1bc29821-1bd1-4db6-8e22-0a3516fa2288",
+      "name": "Respond Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1960,
+        0
+      ],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "b9eb333f-4335-4a0e-a189-a4de28c1c26c",
+      "name": "Log Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1720,
+        180
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Validate Request').first().json.sheetId }}/values/Run_Log:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: $('Build Response').first().json.logValues }) }}"
+      }
+    },
+    {
+      "id": "6963681e-e74a-4a1b-bcaf-6ac1bdfcdc17",
+      "name": "Read One Tab",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        1000
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Validate Request').first().json.sheetId }}/values/{{ $json.sheet }}?valueRenderOption=FORMATTED_VALUE",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      }
+    },
+    {
+      "id": "164441eb-6118-474b-a561-6810045a4504",
+      "name": "Pack Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        1000
+      ],
+      "parameters": {
+        "jsCode": "const req = $('Validate Request').first().json;\nconst r = $input.first().json;\nif (r.error || !('range' in r)) {\n  const d = r.error ? (r.error.message || JSON.stringify(r.error)) : 'unknown error';\n  return [{ json: { ok: false, sheet: req.sheet, error: 'Could not read tab \"' + req.sheet + '\": ' + String(d).slice(0, 300) } }];\n}\nconst values = r.values || [];\nconst headers = (values[0] || []).map(h => String(h).trim());\nconst rows = values.slice(1)\n  .filter(v => v.some(x => String(x).trim() !== ''))\n  .map(v => Object.fromEntries(headers.map((h, i) => [h, v[i] === undefined ? '' : v[i]])));\nreturn [{ json: { ok: true, sheet: req.sheet, headers, rows, count: rows.length } }];"
+      }
+    },
+    {
+      "id": "07005de1-6a5f-48c0-80d2-5792a455ff43",
+      "name": "Respond Data",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1000,
+        1000
+      ],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "36e4fb35-e5ec-442b-b6b7-ce31c6e31545",
+      "name": "Read Approval Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        1300
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Validate Request').first().json.sheetId }}/values:batchGet?ranges=Settings&ranges=Faculty&ranges=Duty_Roster&valueRenderOption=FORMATTED_VALUE",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      }
+    },
+    {
+      "id": "3f0f43a5-9c99-416c-ad9b-0fc53c199eff",
+      "name": "Prepare Approval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        1300
+      ],
+      "parameters": {
+        "jsCode": "const req = $('Validate Request').first().json;\nconst cfg = $('Config').first().json;\nconst r = $input.first().json || {};\nconst toRows = (values) => {\n  if (!values || !values.length) return [];\n  const h = values[0].map(x => String(x).trim());\n  return values.slice(1).filter(v => v.some(x => String(x).trim() !== ''))\n    .map(v => Object.fromEntries(h.map((k, i) => [k, v[i] === undefined ? '' : String(v[i]).trim()])));\n};\nconst data = {};\n(r.valueRanges || []).forEach(vr => { data[String(vr.range || '').split('!')[0].replace(/^'|'$/g, '')] = toRows(vr.values); });\nconst S = {};\n(data.Settings || []).forEach(x => { if (x.Key) S[String(x.Key).trim().toUpperCase()] = x.Value; });\nconst LABELS = {\"calendar\":\"Academic Calendar\",\"timetable\":\"Class Timetable\",\"duty\":\"Exam Duty & Invigilation Roster\",\"seating\":\"Exam Seating Plan\",\"workload\":\"Faculty Workload Report\"};\nconst label = LABELS[req.module];\nconst testMode = String(cfg.TEST_MODE).trim().toLowerCase() !== 'false';\nconst hod = String(cfg.HOD_EMAIL || '').trim();\nconst noticeTo = testMode ? hod : (String(cfg.NOTICE_TO || '').trim() || hod);\nconst sheetUrl = 'https://docs.google.com/spreadsheets/d/' + req.sheetId;\nconst today = new Date().toISOString().slice(0, 10);\nconst office = (req.module === 'duty' || req.module === 'seating') ? 'Exam Cell' : 'Office of the Dean Academics';\nconst prompt = [\n  'You write short official notices for ' + (S.INSTITUTE_NAME || 'the institute') + '.',\n  'Facts (use ONLY these, never invent dates, numbers or names):',\n  '- Document: ' + label + ' for ' + (S.SEMESTER || '') + ' ' + (S.ACADEMIC_YEAR || ''),\n  '- Approved by: ' + req.approver + ' on ' + today,\n  '- Approver comments: ' + (req.comments || 'none'),\n  '- Where to view it: ' + sheetUrl,\n  '- Issued by: ' + office,\n  'Write the notice as a plain-text email body (no Markdown, no placeholders like [Name]), max 150 words,',\n  'addressed to all faculty members. Ask them to check the document and report any problem to the ' + office + ' within 2 working days.'\n].join('\\n');\nlet personal = [];\nif (req.module === 'duty') {\n  const fac = {};\n  (data.Faculty || []).forEach(f => { fac[f['Faculty ID']] = f; });\n  const by = {};\n  (data.Duty_Roster || []).forEach(d => { const k = d['Faculty ID']; if (k) (by[k] = by[k] || []).push(d); });\n  personal = Object.keys(by).map(k => {\n    const f = fac[k] || {};\n    const name = f.Name || by[k][0]['Faculty Name'] || k;\n    const email = String(by[k][0].Email || f.Email || '').trim();\n    const lines = by[k].map(d => '- ' + d.Date + ' ' + d.Session + ' (' + d.Time + '): ' + d.Room + ', ' + d.Role).join('\\n');\n    return {\n      to: testMode ? hod : email,\n      subject: 'Your exam invigilation duties - ' + (S.SEMESTER || '') + (testMode ? ' [TEST - meant for ' + email + ']' : ''),\n      body: 'Dear ' + name + ',\\n\\nYour invigilation duties, approved by ' + req.approver + ', are:\\n\\n' + lines +\n        '\\n\\nPlease report to the Exam Cell 15 minutes before each session. For a swap, contact the Exam Cell at least 24 hours in advance.\\n\\nRegards,\\nExam Cell\\n' + (S.INSTITUTE_NAME || '')\n    };\n  }).filter(p => p.to);\n}\nconst approvalValues = [[new Date().toISOString(), label, 'Approved', req.approver, req.comments,\n  noticeTo + (personal.length ? ' + ' + personal.length + ' personal duty emails' : '') + (testMode ? ' (TEST MODE)' : '')]];\nreturn [{ json: {\n  module: req.module, label, prompt, noticeTo, sheetUrl, testMode, approvalValues, personal, personalCount: personal.length,\n  subject: (label + ' approved - ' + (S.SEMESTER || '') + ' ' + (S.ACADEMIC_YEAR || '')).trim() + (testMode ? ' [TEST]' : '')\n} }];"
+      }
+    },
+    {
+      "id": "9c449dd3-05b4-40bd-9cac-65ef92d7498d",
+      "name": "Log Approval",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        1300
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Validate Request').first().json.sheetId }}/values/Approvals:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: $('Prepare Approval').first().json.approvalValues }) }}"
+      }
+    },
+    {
+      "id": "2eb1ff99-902d-40ab-895a-b43843fd0588",
+      "name": "Draft Notice",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        1020,
+        1460
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}"
+      }
+    },
+    {
+      "id": "fdbe5b45-87c6-41e4-9f06-9925c349baa8",
+      "name": "Gemini (Notice)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        1660
+      ],
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.3,
+          "maxOutputTokens": 2048
+        }
+      }
+    },
+    {
+      "id": "6ecae15a-5042-46f2-b50c-2492a10210d2",
+      "name": "Approval Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        1460
+      ],
+      "parameters": {
+        "jsCode": "const p = $('Prepare Approval').first().json;\nconst ai = $input.first().json || {};\nlet notice = ai.text || (ai.response && ai.response.text) || '';\nif (!notice) notice = 'Dear Faculty,\\n\\nThe ' + p.label + ' has been approved. Please view it here: ' + p.sheetUrl + '\\n\\nRegards';\nlet logged = true;\ntry { if ($('Log Approval').first().json.error) logged = false; } catch (e) { logged = false; }\nreturn [{ json: { ok: true, module: p.module, label: p.label, notice, noticeTo: p.noticeTo, personalCount: p.personalCount, testMode: p.testMode, logged } }];"
+      }
+    },
+    {
+      "id": "758eb830-0557-4859-874e-d39d039792ae",
+      "name": "Respond Approval",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1480,
+        1460
+      ],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "a7629302-f7fa-4632-8d44-353f56b2cd19",
+      "name": "Send Notice Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1700,
+        1460
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "sendTo": "={{ $json.noticeTo }}",
+        "subject": "={{ $('Prepare Approval').first().json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.notice }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "e028b2fe-1137-4427-a474-f2068013c42f",
+      "name": "Personal Duty Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        1460
+      ],
+      "parameters": {
+        "jsCode": "// One email per faculty member (duty roster only). Empty for other modules.\nreturn ($('Prepare Approval').first().json.personal || []).map(p => ({ json: p }));"
+      }
+    },
+    {
+      "id": "d23d39d7-a441-4783-b674-32e5ef701dcf",
+      "name": "Send Duty Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2140,
+        1460
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "872c6495-613d-4120-8774-5e04d9815abc",
+      "name": "Read Settings Tab",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        1740
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Validate Request').first().json.sheetId }}/values/Settings?valueRenderOption=FORMATTED_VALUE",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      }
+    },
+    {
+      "id": "505d7f42-06b1-4a68-988f-953ed2515e9b",
+      "name": "Ping Info",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        1740
+      ],
+      "parameters": {
+        "jsCode": "const req = $('Validate Request').first().json;\nconst cfg = $('Config').first().json;\nconst r = $input.first().json || {};\nif (r.error || !('range' in r)) {\n  const d = r.error ? (r.error.message || JSON.stringify(r.error)) : 'unknown error';\n  return [{ json: { ok: false, error: 'n8n is reachable, but the Google Sheet could not be read. Check SHEET_ID in Config and the Google Sheets credential on the HTTP nodes. Details: ' + String(d).slice(0, 300) } }];\n}\nconst S = {};\n(r.values || []).slice(1).forEach(v => { if (v[0]) S[String(v[0]).trim().toUpperCase()] = v[1]; });\nreturn [{ json: {\n  ok: true, message: 'Connected: n8n OK, Google Sheet OK',\n  institute: S.INSTITUTE_NAME || '', academicYear: S.ACADEMIC_YEAR || '', semester: S.SEMESTER || '',\n  sheetUrl: 'https://docs.google.com/spreadsheets/d/' + req.sheetId,\n  testMode: String(cfg.TEST_MODE).trim().toLowerCase() !== 'false', engineVersion: '1.0.0'\n} }];"
+      }
+    },
+    {
+      "id": "474a2591-d639-4952-92e1-057425ec8090",
+      "name": "Respond Ping",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1000,
+        1740
+      ],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "17ebff9d-141b-4885-8e90-2ab1c659dfc2",
+      "name": "Respond Denied",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        1940
+      ],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Workload Check": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Validate Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Request": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Read All Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read One Tab",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read Approval Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read Settings Tab",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Denied",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read All Sheets": {
+      "main": [
+        [
+          {
+            "node": "Scheduling Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduling Engine": {
+      "main": [
+        [
+          {
+            "node": "Engine OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Engine OK?": {
+      "main": [
+        [
+          {
+            "node": "Clear Output Tab",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Explain",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Engine Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Output Tab": {
+      "main": [
+        [
+          {
+            "node": "Write Output Tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini (Explain)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Explain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Explain": {
+      "main": [
+        [
+          {
+            "node": "Build Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Response": {
+      "main": [
+        [
+          {
+            "node": "Scheduled Run?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled Run?": {
+      "main": [
+        [
+          {
+            "node": "Email HoD (Weekly)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read One Tab": {
+      "main": [
+        [
+          {
+            "node": "Pack Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pack Rows": {
+      "main": [
+        [
+          {
+            "node": "Respond Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Approval Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Approval": {
+      "main": [
+        [
+          {
+            "node": "Log Approval",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Draft Notice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini (Notice)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft Notice",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Notice": {
+      "main": [
+        [
+          {
+            "node": "Approval Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Response": {
+      "main": [
+        [
+          {
+            "node": "Respond Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond Approval": {
+      "main": [
+        [
+          {
+            "node": "Send Notice Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Notice Email": {
+      "main": [
+        [
+          {
+            "node": "Personal Duty Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Personal Duty Emails": {
+      "main": [
+        [
+          {
+            "node": "Send Duty Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Settings Tab": {
+      "main": [
+        [
+          {
+            "node": "Ping Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ping Info": {
+      "main": [
+        [
+          {
+            "node": "Respond Ping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

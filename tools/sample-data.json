@@ -1,0 +1,3222 @@
+{
+  "data": {
+    "Settings": [
+      {
+        "Key": "INSTITUTE_NAME",
+        "Value": "Vignan's Institute of Information Technology, Visakhapatnam",
+        "Description": "Shown on notices and AI explanations"
+      },
+      {
+        "Key": "ACADEMIC_YEAR",
+        "Value": "2026-27",
+        "Description": ""
+      },
+      {
+        "Key": "SEMESTER",
+        "Value": "Even Semester (II)",
+        "Description": ""
+      },
+      {
+        "Key": "SEMESTER_START",
+        "Value": "2026-12-14",
+        "Description": "First date covered by the calendar (YYYY-MM-DD)"
+      },
+      {
+        "Key": "SEMESTER_END",
+        "Value": "2027-05-08",
+        "Description": "Last date covered by the calendar (YYYY-MM-DD)"
+      },
+      {
+        "Key": "WORKING_DAYS",
+        "Value": "Mon,Tue,Wed,Thu,Fri,Sat",
+        "Description": "Comma separated"
+      },
+      {
+        "Key": "MIN_INSTRUCTION_DAYS",
+        "Value": "90",
+        "Description": "University minimum instruction days"
+      },
+      {
+        "Key": "PERIODS_PER_DAY",
+        "Value": "7",
+        "Description": ""
+      },
+      {
+        "Key": "PERIOD_TIMES",
+        "Value": "09:00-09:50,09:50-10:40,10:50-11:40,11:40-12:30,13:20-14:10,14:10-15:00,15:00-15:50",
+        "Description": "One time range per period, comma separated"
+      },
+      {
+        "Key": "LUNCH_AFTER_PERIOD",
+        "Value": "4",
+        "Description": "Lab blocks never cross lunch"
+      },
+      {
+        "Key": "MAX_FACULTY_PERIODS_PER_DAY",
+        "Value": "5",
+        "Description": "Hard limit per faculty per day"
+      },
+      {
+        "Key": "MAX_SAME_SUBJECT_PER_DAY",
+        "Value": "1",
+        "Description": "Theory periods of one subject per class per day"
+      },
+      {
+        "Key": "TIMETABLE_ATTEMPTS",
+        "Value": "60",
+        "Description": "Variations the solver tries; best one is kept"
+      },
+      {
+        "Key": "INVIGILATORS_PER_ROOM",
+        "Value": "1",
+        "Description": ""
+      },
+      {
+        "Key": "RESERVE_INVIGILATORS_PER_SESSION",
+        "Value": "1",
+        "Description": "Relief / standby staff per session"
+      },
+      {
+        "Key": "AVOID_SAME_DAY_DOUBLE_DUTY",
+        "Value": "Yes",
+        "Description": "Avoid FN + AN duty on the same day"
+      },
+      {
+        "Key": "AVOID_OWN_SUBJECT_DUTY",
+        "Value": "Yes",
+        "Description": "Avoid invigilating own subject exam"
+      }
+    ],
+    "Calendar_Inputs": [
+      {
+        "Start Date": "2026-12-14",
+        "End Date": "",
+        "Title": "Commencement of Class Work",
+        "Category": "Instruction Start",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2026-12-25",
+        "End Date": "",
+        "Title": "Christmas",
+        "Category": "Holiday",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-01-01",
+        "End Date": "",
+        "Title": "New Year",
+        "Category": "Holiday",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-01-13",
+        "End Date": "2027-01-15",
+        "Title": "Sankranti (Bhogi, Sankranti, Kanuma)",
+        "Category": "Holiday",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-01-23",
+        "End Date": "",
+        "Title": "Annual Sports Day",
+        "Category": "Institute Event",
+        "Fixed": "No",
+        "Notes": "Flexible"
+      },
+      {
+        "Start Date": "2027-01-26",
+        "End Date": "",
+        "Title": "Republic Day",
+        "Category": "Holiday",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-02-08",
+        "End Date": "2027-02-13",
+        "Title": "Mid Examinations - I",
+        "Category": "Mid Exam",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-02-12",
+        "End Date": "2027-02-13",
+        "Title": "Annual Technical Fest",
+        "Category": "Institute Event",
+        "Fixed": "No",
+        "Notes": "Deliberate clash for demo"
+      },
+      {
+        "Start Date": "2027-03-06",
+        "End Date": "",
+        "Title": "Maha Shivaratri",
+        "Category": "Holiday",
+        "Fixed": "Yes",
+        "Notes": "Verify date"
+      },
+      {
+        "Start Date": "2027-03-13",
+        "End Date": "",
+        "Title": "Graduation Day",
+        "Category": "Institute Event",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-03-26",
+        "End Date": "",
+        "Title": "Good Friday",
+        "Category": "Holiday",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-04-07",
+        "End Date": "",
+        "Title": "Ugadi",
+        "Category": "Holiday",
+        "Fixed": "Yes",
+        "Notes": "Verify date"
+      },
+      {
+        "Start Date": "2027-04-10",
+        "End Date": "",
+        "Title": "Last Instruction Day",
+        "Category": "Last Instruction Day",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-04-12",
+        "End Date": "2027-04-17",
+        "Title": "Mid Examinations - II",
+        "Category": "Mid Exam",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-04-14",
+        "End Date": "",
+        "Title": "Dr. B.R. Ambedkar Jayanti",
+        "Category": "Holiday",
+        "Fixed": "Yes",
+        "Notes": "Deliberate clash for demo"
+      },
+      {
+        "Start Date": "2027-04-19",
+        "End Date": "2027-04-24",
+        "Title": "Laboratory External Exams",
+        "Category": "Lab Exam",
+        "Fixed": "Yes",
+        "Notes": ""
+      },
+      {
+        "Start Date": "2027-04-26",
+        "End Date": "2027-05-08",
+        "Title": "Semester End Examinations",
+        "Category": "Semester Exam",
+        "Fixed": "Yes",
+        "Notes": ""
+      }
+    ],
+    "Faculty": [
+      {
+        "Faculty ID": "F01",
+        "Name": "Dr. K. Venkata Rao",
+        "Department": "CSE",
+        "Designation": "Professor",
+        "Email": "f01@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "Sat",
+        "External Periods": 2,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F02",
+        "Name": "Dr. P. Lakshmi Prasanna",
+        "Department": "CSE",
+        "Designation": "Associate Professor",
+        "Email": "f02@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 4,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F03",
+        "Name": "Mr. S. Ravi Kumar",
+        "Department": "CSE",
+        "Designation": "Assistant Professor",
+        "Email": "f03@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F04",
+        "Name": "Ms. M. Swathi",
+        "Department": "CSE",
+        "Designation": "Assistant Professor",
+        "Email": "f04@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F05",
+        "Name": "Mr. B. Naveen Chandra",
+        "Department": "CSE",
+        "Designation": "Assistant Professor",
+        "Email": "f05@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 4,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F06",
+        "Name": "Dr. G. Sunitha",
+        "Department": "CSE",
+        "Designation": "Associate Professor",
+        "Email": "f06@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "Fri-6,Fri-7",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F07",
+        "Name": "Mr. T. Kiran Babu",
+        "Department": "CSE",
+        "Designation": "Assistant Professor",
+        "Email": "f07@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 7,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F08",
+        "Name": "Ms. Ch. Divya Sree",
+        "Department": "CSE",
+        "Designation": "Assistant Professor",
+        "Email": "f08@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F09",
+        "Name": "Mr. V. Sai Teja",
+        "Department": "AIML",
+        "Designation": "Assistant Professor",
+        "Email": "f09@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F10",
+        "Name": "Dr. R. Madhavi Latha",
+        "Department": "AIML",
+        "Designation": "Associate Professor",
+        "Email": "f10@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 0,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F11",
+        "Name": "Ms. N. Harika",
+        "Department": "AIML",
+        "Designation": "Assistant Professor",
+        "Email": "f11@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F12",
+        "Name": "Mr. D. Pavan Kumar",
+        "Department": "CSE",
+        "Designation": "Assistant Professor",
+        "Email": "f12@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F13",
+        "Name": "Dr. A. Suresh Babu",
+        "Department": "BSH",
+        "Designation": "Associate Professor",
+        "Email": "f13@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "Mon-1,Mon-2",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F14",
+        "Name": "Ms. K. Anusha",
+        "Department": "BSH",
+        "Designation": "Assistant Professor",
+        "Email": "f14@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 4,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F15",
+        "Name": "Mr. J. Mohan Krishna",
+        "Department": "BSH",
+        "Designation": "Assistant Professor",
+        "Email": "f15@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 3,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F16",
+        "Name": "Ms. P. Bhavani",
+        "Department": "CSE",
+        "Designation": "Assistant Professor",
+        "Email": "f16@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 6,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F17",
+        "Name": "Mr. Y. Rajesh",
+        "Department": "ECE",
+        "Designation": "Assistant Professor",
+        "Email": "f17@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 12,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F18",
+        "Name": "Ms. S. Keerthi",
+        "Department": "ECE",
+        "Designation": "Assistant Professor",
+        "Email": "f18@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 12,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F19",
+        "Name": "Mr. L. Ganesh",
+        "Department": "EEE",
+        "Designation": "Assistant Professor",
+        "Email": "f19@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 16,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      },
+      {
+        "Faculty ID": "F20",
+        "Name": "Dr. M. Ramana Murthy",
+        "Department": "ECE",
+        "Designation": "Professor",
+        "Email": "f20@example.edu",
+        "Phone": "",
+        "Unavailable Slots": "",
+        "External Periods": 10,
+        "Max Duties": "",
+        "Duty Exempt": "No"
+      }
+    ],
+    "Workload_Norms": [
+      {
+        "Designation": "Professor",
+        "Min Periods Per Week": 8,
+        "Max Periods Per Week": 14,
+        "Max Exam Duties": 2
+      },
+      {
+        "Designation": "Associate Professor",
+        "Min Periods Per Week": 12,
+        "Max Periods Per Week": 16,
+        "Max Exam Duties": 3
+      },
+      {
+        "Designation": "Assistant Professor",
+        "Min Periods Per Week": 14,
+        "Max Periods Per Week": 18,
+        "Max Exam Duties": 5
+      }
+    ],
+    "Classes": [
+      {
+        "Class ID": "CSE-2A",
+        "Department": "CSE",
+        "Year": 2,
+        "Section": "A",
+        "Strength": 64,
+        "Home Room": "A-201"
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Department": "CSE",
+        "Year": 2,
+        "Section": "B",
+        "Strength": 62,
+        "Home Room": "A-202"
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Department": "CSE",
+        "Year": 3,
+        "Section": "A",
+        "Strength": 60,
+        "Home Room": "A-301"
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Department": "CSE",
+        "Year": 3,
+        "Section": "B",
+        "Strength": 58,
+        "Home Room": "A-302"
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Department": "AIML",
+        "Year": 2,
+        "Section": "A",
+        "Strength": 60,
+        "Home Room": "B-201"
+      }
+    ],
+    "Subjects": [
+      {
+        "Class ID": "CSE-2A",
+        "Subject Code": "23BS201",
+        "Subject Name": "Probability & Statistics",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F13",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2A",
+        "Subject Code": "23CS201",
+        "Subject Name": "Operating Systems",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F03",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2A",
+        "Subject Code": "23CS202",
+        "Subject Name": "Database Management Systems",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F02",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2A",
+        "Subject Code": "23CS203",
+        "Subject Name": "Software Engineering",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F05",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2A",
+        "Subject Code": "23HS201",
+        "Subject Name": "Managerial Economics",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F15",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2A",
+        "Subject Code": "23CS2L1",
+        "Subject Name": "Operating Systems Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F03,F04",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2A",
+        "Subject Code": "23CS2L2",
+        "Subject Name": "DBMS Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F02,F16",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2A",
+        "Subject Code": "23CS2L3",
+        "Subject Name": "Full Stack Development Lab",
+        "Type": "Lab",
+        "Periods Per Week": 2,
+        "Faculty ID": "F07",
+        "Block Size": 2,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Subject Code": "23BS201",
+        "Subject Name": "Probability & Statistics",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F14",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Subject Code": "23CS201",
+        "Subject Name": "Operating Systems",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F04",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Subject Code": "23CS202",
+        "Subject Name": "Database Management Systems",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F16",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Subject Code": "23CS203",
+        "Subject Name": "Software Engineering",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F05",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Subject Code": "23HS201",
+        "Subject Name": "Managerial Economics",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F15",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Subject Code": "23CS2L1",
+        "Subject Name": "Operating Systems Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F04,F12",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Subject Code": "23CS2L2",
+        "Subject Name": "DBMS Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F16,F08",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-2B",
+        "Subject Code": "23CS2L3",
+        "Subject Name": "Full Stack Development Lab",
+        "Type": "Lab",
+        "Periods Per Week": 2,
+        "Faculty ID": "F07",
+        "Block Size": 2,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Subject Code": "23CS301",
+        "Subject Name": "Machine Learning",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F06",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Subject Code": "23CS302",
+        "Subject Name": "Cryptography & Network Security",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F01",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Subject Code": "23CS303",
+        "Subject Name": "Compiler Design",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F08",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Subject Code": "23CS304",
+        "Subject Name": "Cloud Computing",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F12",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Subject Code": "23OE301",
+        "Subject Name": "Open Elective - Internet of Things",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F17",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Subject Code": "23CS3L1",
+        "Subject Name": "Machine Learning Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F06,F03",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Subject Code": "23CS3L2",
+        "Subject Name": "Cryptography & NS Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F01,F05",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3A",
+        "Subject Code": "23HS3L1",
+        "Subject Name": "Soft Skills",
+        "Type": "Lab",
+        "Periods Per Week": 2,
+        "Faculty ID": "F15",
+        "Block Size": 2,
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Subject Code": "23CS301",
+        "Subject Name": "Machine Learning",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F10",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Subject Code": "23CS302",
+        "Subject Name": "Cryptography & Network Security",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F02",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Subject Code": "23CS303",
+        "Subject Name": "Compiler Design",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F08",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Subject Code": "23CS304",
+        "Subject Name": "Cloud Computing",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F12",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Subject Code": "23OE301",
+        "Subject Name": "Open Elective - Internet of Things",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F18",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Subject Code": "23CS3L1",
+        "Subject Name": "Machine Learning Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F10,F09",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Subject Code": "23CS3L2",
+        "Subject Name": "Cryptography & NS Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F02,F07",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "CSE-3B",
+        "Subject Code": "23HS3L1",
+        "Subject Name": "Soft Skills",
+        "Type": "Lab",
+        "Periods Per Week": 2,
+        "Faculty ID": "F15",
+        "Block Size": 2,
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23BS201",
+        "Subject Name": "Probability & Statistics",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F13",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23AM201",
+        "Subject Name": "Artificial Intelligence",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F11",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23CS201",
+        "Subject Name": "Operating Systems",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F09",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23CS202",
+        "Subject Name": "Database Management Systems",
+        "Type": "Theory",
+        "Periods Per Week": 4,
+        "Faculty ID": "F10",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23CS203",
+        "Subject Name": "Software Engineering",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F05",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23HS201",
+        "Subject Name": "Managerial Economics",
+        "Type": "Theory",
+        "Periods Per Week": 3,
+        "Faculty ID": "F15",
+        "Block Size": "",
+        "Room Type": "Classroom",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23AM2L1",
+        "Subject Name": "Artificial Intelligence Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F11,F09",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23CS2L2",
+        "Subject Name": "DBMS Lab",
+        "Type": "Lab",
+        "Periods Per Week": 3,
+        "Faculty ID": "F10,F11",
+        "Block Size": 3,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      },
+      {
+        "Class ID": "AIML-2A",
+        "Subject Code": "23CS2L3",
+        "Subject Name": "Full Stack Development Lab",
+        "Type": "Lab",
+        "Periods Per Week": 2,
+        "Faculty ID": "F07",
+        "Block Size": 2,
+        "Room Type": "Lab",
+        "Preferred Room": ""
+      }
+    ],
+    "Rooms": [
+      {
+        "Room ID": "A-201",
+        "Block": "A",
+        "Type": "Classroom",
+        "Capacity": 66,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "A-202",
+        "Block": "A",
+        "Type": "Classroom",
+        "Capacity": 66,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "A-203",
+        "Block": "A",
+        "Type": "Classroom",
+        "Capacity": 60,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "A-301",
+        "Block": "A",
+        "Type": "Classroom",
+        "Capacity": 66,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "A-302",
+        "Block": "A",
+        "Type": "Classroom",
+        "Capacity": 66,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "A-303",
+        "Block": "A",
+        "Type": "Classroom",
+        "Capacity": 60,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "B-201",
+        "Block": "B",
+        "Type": "Classroom",
+        "Capacity": 66,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "B-202",
+        "Block": "B",
+        "Type": "Classroom",
+        "Capacity": 60,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "B-203",
+        "Block": "B",
+        "Type": "Classroom",
+        "Capacity": 60,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "B-301",
+        "Block": "B",
+        "Type": "Classroom",
+        "Capacity": 60,
+        "Exam Rows": 6,
+        "Exam Columns": 6,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "SH-1",
+        "Block": "A",
+        "Type": "Seminar Hall",
+        "Capacity": 120,
+        "Exam Rows": 10,
+        "Exam Columns": 8,
+        "Use For Exams": "Yes"
+      },
+      {
+        "Room ID": "CSE-LAB-1",
+        "Block": "A",
+        "Type": "Lab",
+        "Capacity": 70,
+        "Exam Rows": "",
+        "Exam Columns": "",
+        "Use For Exams": "No"
+      },
+      {
+        "Room ID": "CSE-LAB-2",
+        "Block": "A",
+        "Type": "Lab",
+        "Capacity": 70,
+        "Exam Rows": "",
+        "Exam Columns": "",
+        "Use For Exams": "No"
+      },
+      {
+        "Room ID": "CSE-LAB-3",
+        "Block": "B",
+        "Type": "Lab",
+        "Capacity": 70,
+        "Exam Rows": "",
+        "Exam Columns": "",
+        "Use For Exams": "No"
+      }
+    ],
+    "Exam_Schedule": [
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-08",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "CSE",
+        "Year": 2,
+        "Subject Code": "23CS201",
+        "Subject Name": "Operating Systems"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-08",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "AIML",
+        "Year": 2,
+        "Subject Code": "23AM201",
+        "Subject Name": "Artificial Intelligence"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-08",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "CSE",
+        "Year": 3,
+        "Subject Code": "23CS301",
+        "Subject Name": "Machine Learning"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-08",
+        "Session": "AN",
+        "Start Time": "14:00",
+        "End Time": "15:30",
+        "Branch": "CSE",
+        "Year": 2,
+        "Subject Code": "23BS201",
+        "Subject Name": "Probability & Statistics"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-08",
+        "Session": "AN",
+        "Start Time": "14:00",
+        "End Time": "15:30",
+        "Branch": "AIML",
+        "Year": 2,
+        "Subject Code": "23BS201",
+        "Subject Name": "Probability & Statistics"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-08",
+        "Session": "AN",
+        "Start Time": "14:00",
+        "End Time": "15:30",
+        "Branch": "CSE",
+        "Year": 3,
+        "Subject Code": "23CS302",
+        "Subject Name": "Cryptography & Network Security"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-09",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "CSE",
+        "Year": 2,
+        "Subject Code": "23CS202",
+        "Subject Name": "Database Management Systems"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-09",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "AIML",
+        "Year": 2,
+        "Subject Code": "23CS202",
+        "Subject Name": "Database Management Systems"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-09",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "CSE",
+        "Year": 3,
+        "Subject Code": "23CS303",
+        "Subject Name": "Compiler Design"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-09",
+        "Session": "AN",
+        "Start Time": "14:00",
+        "End Time": "15:30",
+        "Branch": "CSE",
+        "Year": 2,
+        "Subject Code": "23CS203",
+        "Subject Name": "Software Engineering"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-09",
+        "Session": "AN",
+        "Start Time": "14:00",
+        "End Time": "15:30",
+        "Branch": "AIML",
+        "Year": 2,
+        "Subject Code": "23CS203",
+        "Subject Name": "Software Engineering"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-09",
+        "Session": "AN",
+        "Start Time": "14:00",
+        "End Time": "15:30",
+        "Branch": "CSE",
+        "Year": 3,
+        "Subject Code": "23CS304",
+        "Subject Name": "Cloud Computing"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-10",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "CSE",
+        "Year": 2,
+        "Subject Code": "23HS201",
+        "Subject Name": "Managerial Economics"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-10",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "AIML",
+        "Year": 2,
+        "Subject Code": "23HS201",
+        "Subject Name": "Managerial Economics"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-10",
+        "Session": "FN",
+        "Start Time": "10:00",
+        "End Time": "11:30",
+        "Branch": "CSE",
+        "Year": 3,
+        "Subject Code": "23OE301",
+        "Subject Name": "Open Elective - Internet of Things"
+      },
+      {
+        "Exam Name": "Mid Examinations - I",
+        "Date": "2027-02-10",
+        "Session": "AN",
+        "Start Time": "14:00",
+        "End Time": "15:30",
+        "Branch": "AIML",
+        "Year": 2,
+        "Subject Code": "23CS201",
+        "Subject Name": "Operating Systems"
+      }
+    ],
+    "Students": [
+      {
+        "Roll No": "25L31A0501",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0502",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0503",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0504",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0505",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0506",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0507",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0508",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0509",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0510",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0511",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0512",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0513",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0514",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0515",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0516",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0517",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0518",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0519",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0520",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0521",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0522",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0523",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0524",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0525",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0526",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0527",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0528",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0529",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0530",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0531",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0532",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0533",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0534",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0535",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0536",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0537",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0538",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0539",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0540",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0541",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0542",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0543",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0544",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0545",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0546",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0547",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0548",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0549",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0550",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0551",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0552",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0553",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0554",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0555",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0556",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0557",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0558",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0559",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0560",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0561",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0562",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0563",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0564",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A0565",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0566",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0567",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0568",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0569",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0570",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0571",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0572",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0573",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0574",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0575",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0576",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0577",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0578",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0579",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0580",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0581",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0582",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0583",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0584",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0585",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0586",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0587",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0588",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0589",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0590",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0591",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0592",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0593",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0594",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0595",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0596",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0597",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0598",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A0599",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A0",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A1",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A2",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A3",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A4",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A5",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A6",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A7",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A8",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05A9",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B0",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B1",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B2",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B3",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B4",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B5",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B6",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B7",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B8",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05B9",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05C0",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05C1",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05C2",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05C3",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05C4",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05C5",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A05C6",
+        "Branch": "CSE",
+        "Year": 2,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0501",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0502",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0503",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0504",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0505",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0506",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0507",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0508",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0509",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0510",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0511",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0512",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0513",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0514",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0515",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0516",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0517",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0518",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0519",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0520",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0521",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0522",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0523",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0524",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0525",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0526",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0527",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0528",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0529",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0530",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0531",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0532",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0533",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0534",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0535",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0536",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0537",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0538",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0539",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0540",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0541",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0542",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0543",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0544",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0545",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0546",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0547",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0548",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0549",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0550",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0551",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0552",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0553",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0554",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0555",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0556",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0557",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0558",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0559",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0560",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "A"
+      },
+      {
+        "Roll No": "24L31A0561",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0562",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0563",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0564",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0565",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0566",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0567",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0568",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0569",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0570",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0571",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0572",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0573",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0574",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0575",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0576",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0577",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0578",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0579",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0580",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0581",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0582",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0583",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0584",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0585",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0586",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0587",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0588",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0589",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0590",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0591",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0592",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0593",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0594",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0595",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0596",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0597",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0598",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A0599",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A0",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A1",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A2",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A3",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A4",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A5",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A6",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A7",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A8",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05A9",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B0",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B1",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B2",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B3",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B4",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B5",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B6",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B7",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "24L31A05B8",
+        "Branch": "CSE",
+        "Year": 3,
+        "Section": "B"
+      },
+      {
+        "Roll No": "25L31A4201",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4202",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4203",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4204",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4205",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4206",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4207",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4208",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4209",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4210",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4211",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4212",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4213",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4214",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4215",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4216",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4217",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4218",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4219",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4220",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4221",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4222",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4223",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4224",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4225",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4226",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4227",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4228",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4229",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4230",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4231",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4232",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4233",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4234",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4235",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4236",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4237",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4238",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4239",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4240",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4241",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4242",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4243",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4244",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4245",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4246",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4247",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4248",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4249",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4250",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4251",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4252",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4253",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4254",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4255",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4256",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4257",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4258",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4259",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      },
+      {
+        "Roll No": "25L31A4260",
+        "Branch": "AIML",
+        "Year": 2,
+        "Section": "A"
+      }
+    ],
+    "Leave": [
+      {
+        "Faculty ID": "F04",
+        "From Date": "2027-02-08",
+        "To Date": "2027-02-09",
+        "Reason": "Medical leave",
+        "Status": "Approved"
+      },
+      {
+        "Faculty ID": "F12",
+        "From Date": "2027-02-10",
+        "To Date": "2027-02-10",
+        "Reason": "Conference (FDP)",
+        "Status": "Approved"
+      },
+      {
+        "Faculty ID": "F07",
+        "From Date": "2027-02-09",
+        "To Date": "2027-02-09",
+        "Reason": "Personal",
+        "Status": "Pending"
+      }
+    ]
+  },
+  "outputs": {
+    "Calendar_Draft": [
+      "Date",
+      "Day",
+      "Week",
+      "Day Type",
+      "Events",
+      "Instruction Day No",
+      "Clash",
+      "Status"
+    ],
+    "Timetable_Draft": [
+      "Class ID",
+      "Day",
+      "Period",
+      "Time",
+      "Subject Code",
+      "Subject Name",
+      "Type",
+      "Faculty ID",
+      "Faculty Name",
+      "Room",
+      "Status"
+    ],
+    "Duty_Roster": [
+      "Date",
+      "Session",
+      "Time",
+      "Room",
+      "Role",
+      "Faculty ID",
+      "Faculty Name",
+      "Department",
+      "Email",
+      "Status"
+    ],
+    "Seating_Plan": [
+      "Date",
+      "Session",
+      "Room",
+      "Seat No",
+      "Row",
+      "Column",
+      "Roll No",
+      "Branch",
+      "Year",
+      "Subject Code",
+      "Status"
+    ],
+    "Workload_Report": [
+      "Faculty ID",
+      "Faculty Name",
+      "Department",
+      "Designation",
+      "Timetable Periods",
+      "External Periods",
+      "Total Periods",
+      "Norm Min",
+      "Norm Max",
+      "Max Periods In A Day",
+      "Exam Duties",
+      "Duty Limit",
+      "Status",
+      "Suggestion"
+    ],
+    "Run_Log": [
+      "Timestamp",
+      "Module",
+      "Result",
+      "Summary",
+      "AI Explanation"
+    ],
+    "Approvals": [
+      "Timestamp",
+      "Module",
+      "Decision",
+      "Approved By",
+      "Comments",
+      "Notice Sent To"
+    ]
+  }
+}
