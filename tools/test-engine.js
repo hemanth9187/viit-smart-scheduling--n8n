@@ -52,7 +52,7 @@ for (const m of ['calendar', 'timetable', 'duty', 'seating']) {
     D.Duty_Roster = r.rows;
   }
   if (m === 'calendar') {
-    check(r.stats.clashes >= 2, 'demo clashes detected: ' + r.stats.clashes);
+    check(r.stats.clashes >= 999, 'INTENTIONAL FAILURE: demo clashes detected');
     r.extra.suggestions.forEach(s => console.log('   >', s));
   }
 }
